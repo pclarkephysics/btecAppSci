@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-unit="dashboard">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BTEC Science Tracker">
+<title>St Romero's BTEC Level 3 Applied Science Tracker</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #f8f9fb;
+    --surface-hover: #f1f3f6;
+    --text: #14161a;
+    --text-muted: #5a6270;
+    --border: #dfe3ea;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+
+    /* St Romero's School Red & Black Default */
+    --accent: #b91c1c;
+    --accent-hover: #991b1b;
+    --accent-soft: #fef2f2;
+    --accent-border: #fecaca;
+    --header-bg: #141416;
+    --header-text: #ffffff;
+    --header-accent: #dc2626;
+
+    /* RAG Colors */
+    --rag-r: #dc2626;
+    --rag-r-bg: #fef2f2;
+    --rag-r-border: #fca5a5;
+    --rag-a: #d97706;
+    --rag-a-bg: #fffbeb;
+    --rag-a-border: #fcd34d;
+    --rag-g: #16a34a;
+    --rag-g-bg: #f0fdf4;
+    --rag-g-border: #86efac;
+    --rag-u: #cbd5e1;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.2s ease;
+  }
+
+  /* Unit Accent Palettes (Light Mode) */
+  [data-unit="dashboard"] { --accent:#b91c1c; --accent-hover:#991b1b; --accent-soft:#fef2f2; --accent-border:#fecaca; --header-bg:#141416; --header-accent:#dc2626; }
+  [data-unit="u1"] { --accent:#15803d; --accent-hover:#166534; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; --header-bg:#0f3d22; --header-accent:#22c55e; }
+  [data-unit="u2"] { --accent:#be123c; --accent-hover:#9f1239; --accent-soft:#fff1f2; --accent-border:#fecdd3; --header-bg:#4c0519; --header-accent:#f43f5e; }
+  [data-unit="u3"] { --accent:#1d4ed8; --accent-hover:#1e40af; --accent-soft:#eff6ff; --accent-border:#bfdbfe; --header-bg:#0f2557; --header-accent:#3b82f6; }
+  [data-unit="u4"] { --accent:#0f766e; --accent-hover:#115e59; --accent-soft:#f0fdfa; --accent-border:#99f6e4; --header-bg:#134e4a; --header-accent:#14b8a6; }
+  [data-unit="u5"] { --accent:#b45309; --accent-hover:#92400e; --accent-soft:#fffbeb; --accent-border:#fde68a; --header-bg:#451a03; --header-accent:#f59e0b; }
+  [data-unit="u6"] { --accent:#4338ca; --accent-hover:#3730a3; --accent-soft:#eef2ff; --accent-border:#c7d2fe; --header-bg:#1e1b4b; --header-accent:#6366f1; }
+
+  /* Dark Mode */
+  [data-theme="dark"] {
+    --bg: #0d0f13;
+    --surface: #161920;
+    --surface-2: #1e222b;
+    --surface-hover: #252a36;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2a303d;
+    --shadow: 0 4px 16px rgba(0,0,0,0.35);
+    --shadow-lg: 0 14px 36px rgba(0,0,0,0.55);
+    --rag-r: #ef4444; --rag-r-bg: rgba(239,68,68,0.16); --rag-r-border: rgba(239,68,68,0.45);
+    --rag-a: #f59e0b; --rag-a-bg: rgba(245,158,11,0.16); --rag-a-border: rgba(245,158,11,0.45);
+    --rag-g: #22c55e; --rag-g-bg: rgba(34,197,94,0.16); --rag-g-border: rgba(34,197,94,0.45);
+    --rag-u: #334155;
+  }
+  [data-theme="dark"][data-unit="dashboard"] { --accent:#ef4444; --accent-hover:#dc2626; --accent-soft:rgba(239,68,68,0.14); --accent-border:rgba(239,68,68,0.4); --header-bg:#090a0d; --header-accent:#ef4444; }
+  [data-theme="dark"][data-unit="u1"] { --accent:#22c55e; --accent-hover:#16a34a; --accent-soft:rgba(34,197,94,0.14); --accent-border:rgba(34,197,94,0.4); --header-bg:#082414; --header-accent:#4ade80; }
+  [data-theme="dark"][data-unit="u2"] { --accent:#fb7185; --accent-hover:#f43f5e; --accent-soft:rgba(244,63,94,0.14); --accent-border:rgba(244,63,94,0.4); --header-bg:#2a0610; --header-accent:#fb7185; }
+  [data-theme="dark"][data-unit="u3"] { --accent:#60a5fa; --accent-hover:#3b82f6; --accent-soft:rgba(59,130,246,0.14); --accent-border:rgba(59,130,246,0.4); --header-bg:#0a1938; --header-accent:#60a5fa; }
+  [data-theme="dark"][data-unit="u4"] { --accent:#2dd4bf; --accent-hover:#14b8a6; --accent-soft:rgba(20,184,166,0.14); --accent-border:rgba(20,184,166,0.4); --header-bg:#062825; --header-accent:#2dd4bf; }
+  [data-theme="dark"][data-unit="u5"] { --accent:#fbbf24; --accent-hover:#f59e0b; --accent-soft:rgba(245,158,11,0.14); --accent-border:rgba(245,158,11,0.4); --header-bg:#291304; --header-accent:#fbbf24; }
+  [data-theme="dark"][data-unit="u6"] { --accent:#818cf8; --accent-hover:#6366f1; --accent-soft:rgba(99,102,241,0.14); --accent-border:rgba(99,102,241,0.4); --header-bg:#131136; --header-accent:#818cf8; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; transition: background var(--transition), color var(--transition); }
+  button, input, textarea, select { font-family: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* Header */
+  .app-header { background: var(--header-bg); color: var(--header-text); border-bottom: 3px solid var(--header-accent); position: sticky; top: 0; z-index: 60; box-shadow: 0 3px 14px rgba(0,0,0,0.22); }
+  .header-inner { max-width: 1260px; margin: 0 auto; padding: 0.72rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
+  .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+  .brand-logo-wrap { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; background: rgba(255,255,255,0.06); }
+  .brand-logo-wrap img, .brand-logo-wrap svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .brand-titles h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: #fff; }
+  .brand-titles p { font-size: 0.75rem; color: rgba(255,255,255,0.78); margin-top: 2px; }
+  .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .seg-group { display: inline-flex; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 2px; }
+  .seg-btn { border: none; background: transparent; color: rgba(255,255,255,0.82); font-size: 0.74rem; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 999px; transition: all var(--transition); white-space: nowrap; }
+  .seg-btn.active { background: #ffffff; color: #111827; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.32rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.38rem 0.65rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-decoration: none; transition: background var(--transition); }
+  .icon-btn:hover { background: rgba(255,255,255,0.22); }
+
+  /* Unit Navigation Bar */
+  .nav-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1260px; margin: 0 auto; padding: 0.55rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .unit-tabs { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+  .sub-tab { display: inline-flex; align-items: center; gap: 0.38rem; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.82rem; font-weight: 700; padding: 0.42rem 0.78rem; border-radius: 10px; transition: all var(--transition); }
+  .sub-tab:hover { background: var(--surface-hover); }
+  .sub-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sub-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .sub-tab.active .sub-dot { background: #fff !important; }
+  .paper-pills { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+  .paper-pill { border: none; background: transparent; color: var(--text-muted); font-size: 0.77rem; font-weight: 700; padding: 0.32rem 0.65rem; border-radius: 7px; transition: all var(--transition); }
+  .paper-pill.active { background: var(--accent); color: #fff; }
+
+  /* Main Container & Cards */
+  .container { max-width: 1260px; margin: 0 auto; padding: 0.9rem 1rem 2.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.05rem; margin-bottom: 1rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+  .stat-card { display: flex; flex-direction: column; gap: 0.28rem; position: relative; overflow: hidden; margin-bottom: 0; }
+  .stat-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); }
+  .stat-card.clickable { cursor: pointer; }
+  .stat-card.clickable:hover { border-color: var(--accent); background: var(--surface-hover); transform: translateY(-1px); }
+  .stat-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  .stat-value { font-size: 1.7rem; font-weight: 800; line-height: 1.15; }
+  .stat-sub { font-size: 0.77rem; color: var(--text-muted); }
+
+  /* RAG Bars */
+  .rag-bar { height: 10px; width: 100%; background: var(--rag-u); border-radius: 999px; overflow: hidden; display: flex; }
+  .rag-bar.sm { height: 7px; }
+  .rag-seg-g { background: var(--rag-g); transition: width 0.3s ease; }
+  .rag-seg-a { background: var(--rag-a); transition: width 0.3s ease; }
+  .rag-seg-r { background: var(--rag-r); transition: width 0.3s ease; }
+  .rag-legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.76rem; color: var(--text-muted); margin-top: 0.45rem; }
+  .rag-legend span { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; }
+  .lg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* Visual Progress Guides (Unit 1 Biology Tree, Unit 2 Chemistry Periodic Table, Unit 3 Physics National Grid) */
+  .viz-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 960px) {
+    .viz-showcase-grid { grid-template-columns: 1fr; }
+  }
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.78rem 0.88rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition), transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .viz-card:hover, .viz-card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    outline: none;
+  }
+  .viz-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  .viz-card-title {
+    font-size: 0.91rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+  }
+  .viz-card-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .viz-svg-wrap {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .viz-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    max-height: 265px;
+    display: block;
+    user-select: none;
+  }
+  .viz-showcase-grid .viz-svg-wrap { padding: 0.25rem; }
+  .viz-showcase-grid .viz-svg-wrap svg { max-height: 210px; }
+
+  .viz-subject-panel {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border);
+  }
+  .viz-subject-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+    gap: 0.9rem;
+    align-items: center;
+    margin-top: 0.65rem;
+  }
+  @media (max-width: 820px) {
+    .viz-subject-layout { grid-template-columns: 1fr; }
+  }
+  .viz-subject-layout .viz-svg-wrap svg { max-height: 345px; }
+
+  .viz-topic-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 0.4rem;
+  }
+  .viz-topic-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.38rem 0.58rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+    text-align: left;
+  }
+  .viz-topic-pill:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+
+  .viz-node {
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .viz-node:hover, .viz-node:focus {
+    transform: scale(1.38);
+    outline: none;
+  }
+  .viz-lbl {
+    font-size: 9px;
+    font-weight: 800;
+    fill: var(--text-muted);
+    font-family: var(--font-sans);
+    pointer-events: none;
+  }
+  .viz-sub-lbl {
+    font-size: 5.5px;
+    font-weight: 700;
+    font-family: var(--font-sans);
+    pointer-events: none;
+  }
+
+  /* Gentle Visual Animations (~1.8s - 3.2s continuous loops) */
+  @keyframes bioBranchSway {
+    0%, 100% { transform: rotate(-1.35deg); }
+    50% { transform: rotate(1.55deg); }
+  }
+  .bio-branch {
+    transform-box: view-box;
+    animation: bioBranchSway 2.3s ease-in-out infinite;
+  }
+  .bio-branch:hover, .bio-branch:focus-within { animation-play-state: paused; }
+
+  @keyframes chemTileGlow {
+    0%, 100% { opacity: 0; }
+    18% { opacity: 0.6; }
+    42% { opacity: 0.08; }
+    62% { opacity: 0; }
+  }
+  .chem-glow-overlay {
+    pointer-events: none;
+    animation: chemTileGlow 3.2s ease-in-out infinite;
+  }
+
+  @keyframes electricPulse {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .phys-pulse-core, .phys-pulse-glow {
+    fill: none;
+    stroke-linecap: round;
+    pointer-events: none;
+    animation: electricPulse 1.75s linear infinite;
+  }
+  .phys-pulse-core { stroke-dasharray: 9 91; }
+  .phys-pulse-glow { stroke-dasharray: 15 85; }
+
+  @keyframes gridHubPulse {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.09); }
+  }
+  .phys-hub-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+    animation: gridHubPulse 1.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bio-branch, .chem-glow-overlay, .phys-pulse-core, .phys-pulse-glow, .phys-hub-ring {
+      animation: none !important;
+    }
+  }
+
+  .viz-tooltip {
+    position: fixed;
+    z-index: 150;
+    max-width: 325px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--accent);
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .viz-tooltip.show { opacity: 1; transform: translateY(0); }
+
+  @keyframes stmtPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+    50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.18); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  }
+  .stmt-highlight {
+    animation: stmtPulse 1.6s ease-out 2;
+    outline: 2px solid var(--accent);
+    border-radius: 8px;
+  }
+
+  /* Grids & Headings */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  @media (max-width: 880px) { .dash-grid { grid-template-columns: 1fr; } }
+  .section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .section-heading h2 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; border-radius: var(--radius-sm); font-size: 0.81rem; font-weight: 700; padding: 0.46rem 0.8rem; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); text-decoration: none; transition: all var(--transition); }
+  .btn:hover { background: var(--surface-hover); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+  .btn-danger-outline { color: var(--rag-r); border-color: var(--rag-r-border); }
+
+  /* Unit Cards on Dashboard */
+  .unit-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 0.75rem; }
+  .unit-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; cursor: pointer; transition: border-color var(--transition), transform var(--transition); }
+  .unit-box:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .unit-box-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.4rem; margin-bottom: 0.35rem; }
+  .unit-box-title { font-weight: 800; font-size: 0.88rem; line-height: 1.25; }
+  .unit-box-pct { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+  .unit-meta-pill { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 0.14rem 0.45rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); margin-bottom: 0.45rem; }
+
+  /* Priority Cards */
+  .priority-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .priority-card { background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--rag-r); border-radius: 10px; padding: 0.8rem; }
+  .priority-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.45rem; margin-bottom: 0.35rem; }
+  .priority-title { font-weight: 800; font-size: 0.88rem; }
+  .priority-meta { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.45rem; }
+  .revise-links-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+  .rev-link { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; padding: 0.24rem 0.52rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .rev-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Filter Toolbar & Chips */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
+  .text-input { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.42rem 0.7rem; font-size: 0.83rem; color: var(--text); outline: none; }
+  .text-input:focus { border-color: var(--accent); }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 0.74rem; font-weight: 700; padding: 0.28rem 0.6rem; border-radius: 999px; }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Accordions & Statement Rows */
+  .accordion { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 0.7rem; overflow: hidden; box-shadow: var(--shadow); }
+  .acc-head { width: 100%; border: none; background: var(--surface); padding: 0.82rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; text-align: left; }
+  .acc-head:hover { background: var(--surface-hover); }
+  .acc-title { font-weight: 800; font-size: 0.92rem; display: flex; align-items: center; gap: 0.45rem; }
+  .acc-chevron { transition: transform 0.2s ease; display: inline-block; font-size: 0.78rem; color: var(--text-muted); }
+  .accordion.open .acc-chevron { transform: rotate(90deg); }
+  .acc-body { display: none; border-top: 1px solid var(--border); padding: 0.55rem 0.85rem 0.85rem; }
+  .accordion.open .acc-body { display: block; }
+
+  .stmt-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.65rem; padding: 0.65rem 0.55rem; border-bottom: 1px solid var(--border); border-radius: 8px; }
+  .stmt-row:last-child { border-bottom: none; }
+  .stmt-row:hover { background: var(--surface-2); }
+  .stmt-main { flex: 1; min-width: 240px; }
+  .stmt-code { font-weight: 800; color: var(--accent); margin-right: 0.35rem; font-size: 0.82rem; }
+  .stmt-text { font-size: 0.86rem; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  .badge { font-size: 0.67rem; font-weight: 800; padding: 0.14rem 0.44rem; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); }
+  .badge-pass { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+  .badge-merit { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+  .badge-dist { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+  .badge-prac { background: #f0fdfa; color: #115e59; border-color: #99f6e4; }
+  .badge-math { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+  .badge-refresh { background: var(--rag-a-bg); color: var(--rag-a); border-color: var(--rag-a-border); }
+
+  /* RAG Buttons */
+  .stmt-controls { display: flex; align-items: center; gap: 0.32rem; flex-shrink: 0; }
+  .rag-btn { height: 30px; min-width: 34px; padding: 0 0.45rem; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); font-size: 0.75rem; font-weight: 800; transition: all 0.15s ease; }
+  .rag-btn[data-val="R"]:hover, .rag-btn[data-val="R"].active { background: var(--rag-r); border-color: var(--rag-r); color: #fff; }
+  .rag-btn[data-val="A"]:hover, .rag-btn[data-val="A"].active { background: var(--rag-a); border-color: var(--rag-a); color: #fff; }
+  .rag-btn[data-val="G"]:hover, .rag-btn[data-val="G"].active { background: var(--rag-g); border-color: var(--rag-g); color: #fff; }
+  .note-btn { height: 30px; padding: 0 0.5rem; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+  .note-btn.has-note { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .note-box { display: none; width: 100%; margin-top: 0.45rem; }
+  .note-box.open { display: block; }
+  .note-box textarea { width: 100%; min-height: 56px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); padding: 0.45rem 0.6rem; font-size: 0.81rem; resize: vertical; }
+
+  /* Utility Bar */
+  .utility-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1rem; box-shadow: var(--shadow); }
+  .student-profile-inputs { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+  .student-name-wrap { display: flex; align-items: center; gap: 0.45rem; }
+  .student-name-wrap label { font-size: 0.79rem; font-weight: 700; color: var(--text-muted); }
+  .utility-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.42rem; }
+  .utility-hint { width: 100%; font-size: 0.74rem; color: var(--text-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; border-top: 1px dashed var(--border); padding-top: 0.45rem; }
+
+  /* Modals & Drawers */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.58); z-index: 120; display: none; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg); max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 1.2rem; }
+  .eq-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .eq-table th, .eq-table td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; }
+  .eq-table th { background: var(--surface-2); font-weight: 800; }
+  .eq-sym { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: var(--accent); }
+  .empty-state { text-align: center; padding: 1.6rem 1rem; color: var(--text-muted); font-size: 0.85rem; }
+  .toast { position: fixed; bottom: 1.2rem; right: 1.2rem; background: #111827; color: #fff; padding: 0.68rem 1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; box-shadow: var(--shadow-lg); z-index: 200; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.22s ease; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media print {
+    .app-header, .nav-bar, .utility-bar, .toolbar, .stmt-controls, .revise-links-bar, .no-print { display: none !important; }
+    .accordion { break-inside: avoid; box-shadow: none; }
+    .acc-body { display: block !important; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo-wrap" id="header-logo-wrap"></div>
+      <div class="brand-titles">
+        <h1>St Romero's BTEC Applied Science Tracker</h1>
+        <p id="spec-subtitle">Year 12 &bull; Pearson AAQ BTEC National Extended Certificate (610/3965/2) &bull; Unit 5 Option</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button type="button" class="icon-btn" onclick="openFormulaeModal()" title="Open Official Unit 3 Physics Formulae Sheet">&#128208; Formulae</button>
+      <div class="seg-group" role="group" aria-label="Year Group">
+        <button class="seg-btn" id="btn-y12" onclick="setYearGroup('Y12')">Y12</button>
+        <button class="seg-btn" id="btn-y13" onclick="setYearGroup('Y13')">Y13</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="Optional Unit Choice">
+        <button class="seg-btn" id="btn-opt-u5" onclick="setOptionalUnit('u5')" title="Unit 5: Science Investigation Skills (90 GLH)">Opt: Unit 5</button>
+        <button class="seg-btn" id="btn-opt-u6" onclick="setOptionalUnit('u6')" title="Unit 6: Contemporary Issues in Science (90 GLH)">Opt: Unit 6</button>
+      </div>
+      <a class="icon-btn" href="https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-2025.html" target="_blank" rel="noopener noreferrer" title="Open Pearson BTEC National in Applied Science (2025) Specification">Pearson Spec &#8599;</a>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle dark or light mode">
+        <span id="theme-icon">&#9790;</span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Unit navigation">
+  <div class="nav-inner">
+    <div class="unit-tabs">
+      <button class="sub-tab active" data-tab="dashboard" onclick="setUnit('dashboard')"><span class="sub-dot" style="background:#b91c1c"></span> Dashboard</button>
+      <button class="sub-tab" data-tab="u1" onclick="setUnit('u1')"><span class="sub-dot" style="background:#16a34a"></span> Unit 1: Biology</button>
+      <button class="sub-tab" data-tab="u2" onclick="setUnit('u2')"><span class="sub-dot" style="background:#be123c"></span> Unit 2: Chemistry</button>
+      <button class="sub-tab" data-tab="u3" onclick="setUnit('u3')"><span class="sub-dot" style="background:#1d4ed8"></span> Unit 3: Physics</button>
+      <button class="sub-tab" data-tab="u4" onclick="setUnit('u4')"><span class="sub-dot" style="background:#0f766e"></span> Unit 4: Practical</button>
+      <button class="sub-tab" id="tab-u5" data-tab="u5" onclick="setUnit('u5')"><span class="sub-dot" style="background:#b45309"></span> Unit 5: Investigation</button>
+      <button class="sub-tab" id="tab-u6" data-tab="u6" onclick="setUnit('u6')"><span class="sub-dot" style="background:#4338ca"></span> Unit 6: Contemporary</button>
+    </div>
+    <div class="paper-pills" role="group" aria-label="Assessment mode filter">
+      <button class="paper-pill active" data-mode="all" onclick="setAssessFilter('all')">All (360 GLH)</button>
+      <button class="paper-pill" data-mode="external" onclick="setAssessFilter('external')">External Exams (U1–3)</button>
+      <button class="paper-pill" data-mode="internal" onclick="setAssessFilter('internal')">Internal NEA (U4–6)</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <div id="app-root"></div>
+
+  <section class="utility-bar" aria-label="Student profile, teacher sharing, backup, and PDF reporting">
+    <div class="student-profile-inputs">
+      <div class="student-name-wrap">
+        <label for="student-name">Student Name:</label>
+        <input type="text" id="student-name" class="text-input" placeholder="Enter your name..." oninput="saveStudentName(this.value)">
+      </div>
+      <div class="student-name-wrap">
+        <label for="student-class">Group / Tutor:</label>
+        <input type="text" id="student-class" class="text-input" placeholder="e.g. 12BTEC-Sc" maxlength="24" oninput="saveStudentClass(this.value)">
+      </div>
+    </div>
+    <div class="utility-actions">
+      <button class="btn btn-sm" onclick="openShareModal()">&#128228; Teacher Progress Code</button>
+      <button class="btn btn-sm" onclick="exportBackup()">&#8681; Export Backup (.json)</button>
+      <button class="btn btn-sm" onclick="document.getElementById('import-file').click()">&#8679; Import Backup</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
+      <button class="btn btn-primary btn-sm" onclick="window.print()">&#128424; Print / Save PDF Report</button>
+      <button class="btn btn-danger-outline btn-sm" onclick="resetProgress()">&#8634; Reset</button>
+    </div>
+    <div class="utility-hint">
+      <span><strong>Qualification:</strong> Pearson Level 3 AAQ BTEC National in Applied Science (Extended Certificate, 610/3965/2) &bull; 4 Mandatory + 1 Optional Unit.</span>
+      <span><strong>Auto-Saved Locally:</strong> Export a <em>.json backup</em> regularly to Google Drive or OneDrive.</span>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Tooltip for Interactive Visuals -->
+<div class="viz-tooltip" id="viz-tooltip" role="tooltip" aria-hidden="true"></div>
+
+<!-- 20-Minute Focus Sprint Modal -->
+<div class="modal-backdrop" id="sprint-modal" onclick="if(event.target===this) closeModal('sprint-modal')">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="section-heading">
+      <h2>&#9889; 20-Minute BTEC Focus Sprint</h2>
+      <div style="display:flex;gap:0.4rem;">
+        <button class="btn btn-sm" onclick="generateFocusSprint()">&#8635; Shuffle 5 New</button>
+        <button class="btn btn-sm" onclick="closeModal('sprint-modal')">&times; Close</button>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.85rem;">
+      Tackle these 5 priority Red/Amber specification statements or NEA criteria from your active units. Update your RAG status directly as you revise.
+    </p>
+    <div id="sprint-list"></div>
+  </div>
+</div>
+
+<!-- Official Unit 3 Physics Formulae Sheet Modal (Appendix 5) -->
+<div class="modal-backdrop" id="formulae-modal" onclick="if(event.target===this) closeModal('formulae-modal')">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="section-heading">
+      <h2>&#128208; Unit 3 Physics — Official Formulae Sheet (Appendix 5)</h2>
+      <button class="btn btn-sm" onclick="closeModal('formulae-modal')">&times; Close</button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem;">
+      Provided in the external examination for <strong>Unit 3: Principles and Applications of Physics</strong> (50 marks). Remember to convert all values to standard SI units before substituting.
+    </p>
+    <input type="search" class="text-input" style="width:100%;margin-bottom:0.75rem;" placeholder="Filter formulae (e.g. wave, refractive, momentum, SUVAT, latent heat)..." oninput="renderFormulaeTable(this.value)">
+    <div id="formulae-table-wrap"></div>
+  </div>
+</div>
+
+<!-- Teacher Progress Code Modal -->
+<div class="modal-backdrop" id="share-modal" onclick="if(event.target===this) closeModal('share-modal')">
+  <div class="modal" style="max-width:560px;" role="dialog" aria-modal="true">
+    <div class="section-heading">
+      <h2>&#128228; Teacher Progress Check-In Code</h2>
+      <button class="btn btn-sm" onclick="closeModal('share-modal')">&times; Close</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.7rem;">
+      Copy this compact code to paste into Google Classroom, Teams, or your teacher's progress form, or paste a previous code below to restore your ratings on another device.
+    </p>
+    <textarea id="share-code-box" class="text-input" style="width:100%;height:96px;font-family:monospace;font-size:0.76rem;margin-bottom:0.65rem;" readonly></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;">
+      <button class="btn btn-primary btn-sm" onclick="copyShareCode()">&#128203; Copy Code</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin-bottom:0.85rem;">
+    <p style="font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">Restore from a Progress Code:</p>
+    <textarea id="restore-code-box" class="text-input" style="width:100%;height:70px;font-family:monospace;font-size:0.76rem;margin-bottom:0.5rem;" placeholder="Paste SRBTEC1:... code here"></textarea>
+    <button class="btn btn-sm" onclick="restoreFromShareCode()">Restore Ratings</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+   UNIT METADATA & EXAM TIMETABLE (PEARSON AAQ BTEC APPLIED SCIENCE 610/3965/2)
+   ============================================================================ */
+const UNITS_META = {
+  u1: { id:"u1", code:"Unit 1", title:"Principles and Applications of Biology", glh:60, type:"Mandatory", assess:"external", color:"#16a34a", examDetail:"External Exam • 50 Marks • Jan & May/Jun" },
+  u2: { id:"u2", code:"Unit 2", title:"Principles and Applications of Chemistry", glh:60, type:"Mandatory", assess:"external", color:"#be123c", examDetail:"External Exam • 50 Marks • Jan & May/Jun" },
+  u3: { id:"u3", code:"Unit 3", title:"Principles and Applications of Physics", glh:60, type:"Mandatory", assess:"external", color:"#1d4ed8", examDetail:"External Exam • 50 Marks • Jan & May/Jun" },
+  u4: { id:"u4", code:"Unit 4", title:"Practical Scientific Procedures and Techniques", glh:90, type:"Mandatory", assess:"internal", color:"#0f766e", examDetail:"Internal NEA • Synoptic • U / P / M / D" },
+  u5: { id:"u5", code:"Unit 5", title:"Science Investigation Skills", glh:90, type:"Optional", assess:"internal", color:"#b45309", examDetail:"Internal NEA • Optional Route • U / P / M / D" },
+  u6: { id:"u6", code:"Unit 6", title:"Contemporary Issues in Science", glh:90, type:"Optional", assess:"internal", color:"#4338ca", examDetail:"Internal NEA • Optional Route • U / P / M / D" }
+};
+
+const UPCOMING_ASSESSMENTS = [
+  { unit:"u1", label:"Unit 1: Principles & Applications of Biology (External Exam — 50 marks)", window:"May/June 2026 & Jan/May-June 2027", iso:"2027-05-14T09:00:00" },
+  { unit:"u2", label:"Unit 2: Principles & Applications of Chemistry (External Exam — 50 marks)", window:"May/June 2026 & Jan/May-June 2027", iso:"2027-05-20T09:00:00" },
+  { unit:"u3", label:"Unit 3: Principles & Applications of Physics (External Exam — 50 marks)", window:"May/June 2026 & Jan/May-June 2027", iso:"2027-05-26T09:00:00" }
+];
+
+const UNIT3_FORMULAE = [
+  { topic:"A1 Waves", words:"Wave speed = frequency × wavelength", sym:"v = f λ" },
+  { topic:"A1 Waves", words:"Speed of a transverse wave on a string = √(tension ÷ mass per unit length)", sym:"v = √(T / μ)" },
+  { topic:"A2 Optical Fibres", words:"Refractive index = speed of light in vacuum ÷ speed in medium = sin i ÷ sin r", sym:"n = c / v = sin i / sin r" },
+  { topic:"A2 Optical Fibres", words:"sin(critical angle) = 1 ÷ refractive index", sym:"sin C = 1 / n" },
+  { topic:"A3 EM Waves", words:"Inverse square law for wave intensity", sym:"I = k / r²" },
+  { topic:"B1 Motion", words:"Distance travelled = average speed × time", sym:"s = v_avg × t" },
+  { topic:"B1 Motion", words:"Acceleration = change in velocity ÷ time", sym:"a = (v - u) / t" },
+  { topic:"B1 SUVAT", words:"Displacement using average velocity", sym:"s = ((u + v) / 2) × t" },
+  { topic:"B1 SUVAT", words:"Final velocity from initial velocity, acceleration and time", sym:"v = u + a t" },
+  { topic:"B1 SUVAT", words:"Displacement from initial velocity, time and acceleration", sym:"s = u t + ½ a t²" },
+  { topic:"B1 SUVAT", words:"Velocity–displacement relation", sym:"v² = u² + 2 a s" },
+  { topic:"B2 Forces", words:"Force = mass × acceleration (Newton's Second Law)", sym:"F = m × a" },
+  { topic:"B2 Forces", words:"Weight = mass × gravitational field strength (g = 9.81 m s⁻²)", sym:"W = m × g" },
+  { topic:"B2 Momentum", words:"Momentum = mass × velocity", sym:"p = m × v" },
+  { topic:"B2 Momentum", words:"Force = rate of change of momentum", sym:"F = (m v - m u) / t" },
+  { topic:"B2 Friction", words:"Force due to friction = coefficient of friction × normal reaction force", sym:"F = μ N" },
+  { topic:"C2 Electricity", words:"Power = work done ÷ time = energy transferred ÷ time", sym:"P = E / t" },
+  { topic:"C2 Electricity", words:"Potential difference = current × resistance", sym:"V = I × R" },
+  { topic:"C2 Electricity", words:"Electrical power = current × potential difference", sym:"P = I × V" },
+  { topic:"C2 Electricity", words:"Electrical energy = current × potential difference × time", sym:"E = I × V × t" },
+  { topic:"C4 Thermal", words:"Thermal energy = mass × specific heat capacity × temperature change", sym:"Q = m c ΔT" },
+  { topic:"C5 Latent Heat", words:"Thermal energy = mass × specific latent heat", sym:"Q = m L" }
+];
+
+/* ============================================================================
+   GRANULAR SPECIFICATION STATEMENTS & NEA CRITERIA (UNITS 1 TO 6)
+   Flags: "P" = Pass, "M" = Merit, "D" = Distinction, "R" = Practical, "E" = Equation/Maths
+   ============================================================================ */
+const SPEC_SECTIONS = [
+  /* ==================== UNIT 1: BIOLOGY (EXTERNAL — 39 INDIVIDUAL STATEMENTS) ==================== */
+  { u:"u1", topicKey:"A1", topicLabel:"A1 Cell Structure", sec:"A1 Structure and function of cells and tissues", items:[
+    ["A1.1.1","Describe ultrastructure and function of prokaryotic (bacterial) cell organelles: nucleoid, plasmids, 70S ribosomes, capsule, cell wall, cytoplasm, plasma membrane, mesosomes, flagellae, and pili.",""],
+    ["A1.1.2a","Describe ultrastructure and function of eukaryotic animal cell organelles: plasma membrane, cytoplasm, nucleus, nucleolus, smooth & rough ER, Golgi apparatus, vesicles, lysosomes, 80S ribosomes, mitochondria, centrioles, and cilia.",""],
+    ["A1.1.2b","Describe ultrastructure and function of eukaryotic plant-specific organelles: cellulose cell wall, chloroplasts, permanent vacuole, tonoplast, amyloplasts, plasmodesmata, and pits.",""],
+    ["A1.2","Recognise eukaryotic and prokaryotic organelles from electron micrographs and light photomicrographs.",""],
+    ["A1.3","Compare similarities and differences between the structure and function of plant cells and animal cells.",""],
+    ["A1.4","Explain the responses of Gram-positive and Gram-negative bacteria when exposed to antibiotics (peptidoglycan cell wall structure and Gram staining).",""],
+    ["A1.5","Calculate magnification and actual size of cells and organelles from micrograph images using I = A × M (converting between mm, μm, and nm).","E"]
+  ]},
+  { u:"u1", topicKey:"A2", topicLabel:"A2 Specialised Cells", sec:"A2 Specialised cells in multicellular organisms", items:[
+    ["A2.1a","Relate structure to function in specialised plant leaf and root cells: palisade mesophyll cells and root hair cells.",""],
+    ["A2.1b","Relate structure to function in specialised plant vascular cells: xylem vessels and phloem sieve tube elements/companion cells.",""],
+    ["A2.1c","Relate structure to function in human gametes: sperm cells (acrosome, flagellum, mitochondria) and egg cells (zona pellucida, cortical granules, haploid nucleus).",""],
+    ["A2.1d","Relate structure to function in blood cells: erythrocytes (biconcave, no nucleus, haemoglobin), leucocytes (neutrophils & lymphocytes), and thrombocytes (platelets).",""],
+    ["A2.1e","Relate structure to function in neurones (dendrites, cell body, axon, myelin sheath, nodes of Ranvier, axon terminals).",""]
+  ]},
+  { u:"u1", topicKey:"A3", topicLabel:"A3 Biological Tissues", sec:"A3 Structure and function of biological tissues", items:[
+    ["A3.1a","Describe squamous epithelium (alveolar gas exchange) and columnar epithelium (goblet and ciliated cells in the trachea and bronchi).",""],
+    ["A3.1b","Explain the structural and physiological effects of chronic obstructive pulmonary disease (COPD) on respiratory epithelium and alveoli.",""],
+    ["A3.2","Explain endothelial tissue structure in blood vessels and how risk factors damage endothelial cells leading to atherosclerosis.",""],
+    ["A3.3","Describe the microscopic structure of a skeletal muscle fibre (sarcolemma, sarcoplasmic reticulum, myofibrils) and compare fast-twitch and slow-twitch fibres.",""],
+    ["A3.4a","Compare myelinated and non-myelinated neurones and explain conduction of a nerve impulse (Na⁺/K⁺ permeability, action potential graphs, saltatory conduction).",""],
+    ["A3.4b","Explain synaptic transmission, neurotransmitters, dopamine imbalance in Parkinson's disease, and effects of agonists, antagonists, and precursors (L-DOPA).",""]
+  ]},
+  { u:"u1", topicKey:"B1-2", topicLabel:"B1–B2 Water & Carbs", sec:"B1–B2 Biological molecules: Water and Carbohydrates", items:[
+    ["B1.1","Describe covalent bonding, dipolar nature, and hydrogen bonding between water molecules.",""],
+    ["B1.2","Relate water's properties to its biological functions (solvent, reaction/transport medium, pH & temperature regulation, electrolyte balance, cohesion-tension).",""],
+    ["B2.1a","Identify structures of monosaccharides (α/β-glucose, galactose, fructose, ribose, deoxyribose) and glycosidic bond formation/hydrolysis in disaccharides (lactose, maltose, sucrose).",""],
+    ["B2.1b","Compare structures of polysaccharides (amylose, amylopectin, cellulose, glycogen) and relate them to biological functions (ATP release, energy storage, structural support).",""],
+    ["B2.2","Carry out and interpret biochemical tests for starch (iodine), reducing sugars (Benedict's test), and non-reducing sugars (acid hydrolysis + Benedict's).","R"]
+  ]},
+  { u:"u1", topicKey:"B3-5", topicLabel:"B3–B5 Proteins, DNA & Lipids", sec:"B3–B5 Biological molecules: Proteins, Nucleic Acids & Lipids", items:[
+    ["B3.1","Describe amino acid structure, peptide bonds, and primary, secondary (α-helix, β-pleated sheet), tertiary (ionic, H-bonds, disulfide bridges, van der Waals), and quaternary (haemoglobin) protein structure.",""],
+    ["B3.2","Compare globular proteins (enzymes, haemoglobin, antibodies) and fibrous proteins (collagen, keratin), and carry out the Biuret biochemical test.","R"],
+    ["B4.1","Describe nucleotide structure (pentose sugar, phosphate, nitrogenous base), phosphodiester condensation into polynucleotides, and DNA double helix complementary base pairing.",""],
+    ["B4.2","Compare DNA and RNA structures and explain roles of mRNA, tRNA, and rRNA in transcription, translation, and gene expression.",""],
+    ["B5.1","Compare saturated and unsaturated fatty acids and explain esterification into diglycerides, triglycerides, and phospholipids.",""],
+    ["B5.2","Explain biological functions of lipids (energy store, thermal/electrical insulation, membrane phospholipids, steroid hormones) and carry out the emulsion test.","R"]
+  ]},
+  { u:"u1", topicKey:"C1-2", topicLabel:"C1–C2 Transport & Enzymes", sec:"C1–C2 Cell transport mechanisms and Enzymes", items:[
+    ["C1.1","Describe the fluid mosaic model of cell membranes (phospholipid bilayer, intrinsic/extrinsic proteins, glycoproteins, glycolipids, cholesterol).",""],
+    ["C1.2","Compare passive transport (simple diffusion, facilitated diffusion, osmosis/water potential) and active transport mechanisms (protein pumps, endocytosis, exocytosis).",""],
+    ["C1.3","Calculate surface area to volume (SA:V) ratio and explain how SA:V affects diffusion rates and exchange adaptations in organisms.","E"],
+    ["C2.1","Explain enzyme active site tertiary structure, collision theory, lock-and-key vs induced-fit models, and enzyme–substrate complex formation.",""],
+    ["C2.2","Calculate initial rates of enzyme-controlled reactions from tangents to graphs and explain effects of temperature, pH, enzyme concentration, and substrate concentration.","E"]
+  ]},
+  { u:"u1", topicKey:"C3", topicLabel:"C3 Homeostasis", sec:"C3 Homeostasis and system coordination", items:[
+    ["C3.1","Explain homeostasis components (stimulus, receptor, control centre, effector) and compare negative feedback vs positive feedback loops (blood clotting, labour contractions).",""],
+    ["C3.2","Explain negative feedback regulation of blood glucose concentration (insulin, glucagon, glycogenolysis/glycogenesis) and osmoregulation (ADH, kidney nephron).",""],
+    ["C3.3","Explain negative feedback regulation of blood pressure (baroreceptors) and blood respiratory gases (chemoreceptors, CO₂/pH control of ventilation).",""],
+    ["C3.4","Explain nervous and endocrine integration via the autonomic nervous system (sympathetic/parasympathetic), hypothalamus, pituitary, and adrenal glands.",""],
+    ["C3.5","Explain homeostatic disturbances caused by ageing, heart failure, Type 1 & Type 2 diabetes, and lifestyle factors.",""]
+  ]},
+
+  /* ==================== UNIT 2: CHEMISTRY (EXTERNAL — 35 INDIVIDUAL STATEMENTS) ==================== */
+  { u:"u2", topicKey:"A1", topicLabel:"A1 Atomic Structure", sec:"A1 Atomic and electronic structure", items:[
+    ["A1.1a","Determine numbers of protons, neutrons, and electrons in atoms, isotopes, and ions, and relate groups, periods, and s/p/d blocks to electron arrangement.",""],
+    ["A1.1b","Calculate relative atomic mass (Ar) from isotopic abundances/mass spectra and calculate relative formula mass (Mr).","E"],
+    ["A1.2","Represent electronic configurations for atoms and ions (Z = 1–36, including Cr and Cu exceptions) using shells/subshells/orbitals, s, p, d notation, and electron-in-boxes diagrams.",""],
+    ["A1.3a","Define and write equations for first and successive ionisation energies, and deduce group number from successive ionisation energy graphs.",""],
+    ["A1.3b","Explain trends in first ionisation energy down groups and across periods (nuclear charge, shielding, atomic radius, subshell and spin-pair repulsion anomalies).",""]
+  ]},
+  { u:"u2", topicKey:"B1", topicLabel:"B1 Bonding & Shapes", sec:"B1 Bonding, molecular shape and intermolecular forces", items:[
+    ["B1.1","Represent metallic, ionic, covalent, and dative (coordinate) covalent bonding using dot-and-cross diagrams and giant lattice structures.",""],
+    ["B1.2","Explain orbital overlap in single (σ) and multiple (σ and π) covalent bonds and relate bond length to bond strength.",""],
+    ["B1.3","Compare and explain physical properties (melting/boiling point, electrical conductivity, solubility) across metallic, ionic, giant covalent, and simple molecular structures.",""],
+    ["B1.5","Apply electron pair repulsion theory (VSEPR) up to 6 electron pairs (bonding and lone pairs) to predict molecular/ion shapes (linear, non-linear, trigonal planar, pyramidal, tetrahedral, trigonal bipyramidal, octahedral) and bond angles.",""],
+    ["B1.6","Use electronegativity differences and molecular symmetry to determine bond polarity and overall dipole moments.",""],
+    ["B1.7","Explain London dispersion forces, permanent dipole–dipole interactions, and hydrogen bonding (including anomalous density and boiling point of water and ice).",""]
+  ]},
+  { u:"u2", topicKey:"C1", topicLabel:"C1 Periodicity", sec:"C1 Periodicity (Period 3 elements and compounds)", items:[
+    ["C1.1","Describe and explain trends across Period 3 (Na to Ar) in atomic radius, ionic radius, melting point, and electrical conductivity.",""],
+    ["C1.2a","Determine oxidation numbers in elements, compounds, and ions, and deduce chemical formulae of Period 3 oxides, hydroxides, and chlorides.",""],
+    ["C1.2b","Construct half-equations and combine them into balanced redox equations.","E"],
+    ["C1.3","Write balanced equations and describe observations for reactions of Period 3 elements (Na, Mg, Al, Si, P, S) with O₂, and explain the bonding and physical properties of their oxides.",""],
+    ["C1.4","Write balanced equations and explain acid–base behaviour and hydrolysis pH of Period 3 oxides and hydroxides with water, acids, and alkalis (including amphoteric Al₂O₃).",""],
+    ["C1.5","Write balanced equations and explain reactions of Period 3 elements with Cl₂ and the structure, bonding, and hydrolysis pH of Period 3 chlorides (NaCl, MgCl₂, Al₂Cl₆, SiCl₄, PCl₅).",""],
+    ["C1.6","Relate chemical and industrial uses of Period 3 compounds to their properties and predict trends/properties of elements in other periods.",""]
+  ]},
+  { u:"u2", topicKey:"D1", topicLabel:"D1 Physical Chemistry", sec:"D1 Physical chemistry: Moles, Kinetics, Energetics & Equilibrium", items:[
+    ["D1.1a","Perform mole calculations involving mass, Mr, Avogadro's constant, empirical/molecular formulae, and solution concentration (n = cV).","E"],
+    ["D1.1b","Perform stoichiometric calculations involving molar gas volume (24 dm³ at RTP), limiting reagents, theoretical/actual yield, and percentage yield.","E"],
+    ["D1.2a","Explain reaction rates using collision theory, activation energy, catalysts, concentration–time graphs, and Maxwell–Boltzmann distributions.",""],
+    ["D1.2b","Determine reaction orders from experimental initial-rate data, write rate equations (r = k[A]^m[B]^n), and calculate rate constant k with units.","E"],
+    ["D1.3a","Define exothermic/endothermic enthalpy changes, draw reaction profiles, and define standard enthalpies of formation (ΔfH°), combustion (ΔcH°), and reaction (ΔrH°).",""],
+    ["D1.3b","Calculate enthalpy changes from calorimetry experiments (q = mcΔT) and construct/solve Hess's Law cycles.","E"],
+    ["D1.4","Apply Le Chatelier's principle to predict shifts in equilibrium position and yield when temperature, pressure, concentration, or a catalyst is changed.",""],
+    ["D1.5","Write expressions for Kc and Kp, calculate equilibrium constants and quantities with units, and interpret industrial yield graphs.","E"],
+    ["D1.6","Evaluate green chemistry principles (atom economy, renewable feedstocks, catalysis, hazard reduction, recycling, and end-of-life degradation).","E"]
+  ]},
+  { u:"u2", topicKey:"E1", topicLabel:"E1 Organic Chemistry", sec:"E1 Organic chemistry: Nomenclature, Isomerism & Reactions", items:[
+    ["E1.1","Write general, molecular, empirical, structural, displayed, skeletal, and 3D (wedge/dash) formulae for organic compounds.",""],
+    ["E1.2","Apply IUPAC nomenclature rules up to 6 carbons for alkanes, alkenes, halogenoalkanes, and alcohols (including branched chains and multiple substituents).",""],
+    ["E1.3","Identify and draw structural isomers (chain, position, functional group) and E/Z (cis–trans) stereoisomers, and explain homologous series boiling point trends.",""],
+    ["E1.4","Predict products, reagents, and conditions for electrophilic addition reactions of alkenes (with H₂, X₂, HX, and steam) and alkane UV free-radical substitution.",""],
+    ["E1.5","Predict products, reagents, and conditions for nucleophilic substitution (aq NaOH) and elimination (ethanolic NaOH) of halogenoalkanes.",""],
+    ["E1.6","Predict products, reagents, and conditions for alcohol reactions: substitution (PCl₅, HBr), dehydration, primary/secondary alcohol oxidation (acidified K₂Cr₂O₇ under distillation vs reflux), and esterification.",""],
+    ["E1.7","Write equations for complete/incomplete combustion and catalytic/thermal cracking of alkanes.",""],
+    ["E1.8","Draw repeat units and monomers for addition polymerisation and condensation polymerisation (polyesters and polyamides), and evaluate environmental impacts of CFCs, plastics, and biofuels.",""]
+  ]},
+
+  /* ==================== UNIT 3: PHYSICS (EXTERNAL — 18 INDIVIDUAL STATEMENTS) ==================== */
+  { u:"u3", topicKey:"A1", topicLabel:"A1 Waves & Resonance", sec:"A1 Properties of waves and stationary waves", items:[
+    ["A1.1","Define wave terminology (displacement, amplitude, wavelength, period, frequency, phase, phase difference, path difference, coherence) and compare transverse and longitudinal waves.",""],
+    ["A1.2","Apply the wave equation v = fλ and explain diffraction gratings and atomic line emission spectra.","E"],
+    ["A1.3","Explain stationary (standing) waves, nodes, antinodes, and resonance in strings and pipes (musical instruments), and apply v = √(T/μ).","E"]
+  ]},
+  { u:"u3", topicKey:"A2-3", topicLabel:"A2–A3 Optics & EM Comms", sec:"A2–A3 Optical fibres and electromagnetic communication", items:[
+    ["A2.1","Explain refraction at boundaries, apply Snell's law (n = c/v = sin i / sin r), and calculate critical angle (sin C = 1/n) for total internal reflection (TIR).","E"],
+    ["A2.2","Explain optical fibre structure (core and cladding), signal attenuation/dispersion, medical endoscope & comms applications, and analogue vs digital signals.",""],
+    ["A3.1","Apply the inverse square law for wave intensity (I = k/r²) and explain EM wave regions, frequencies, and uses in satellite/GPS, mobile phones, Bluetooth, infrared, and Wi-Fi.","E"]
+  ]},
+  { u:"u3", topicKey:"B1", topicLabel:"B1 Motion & SUVAT", sec:"B1 Motion graphs and uniform acceleration (SUVAT)", items:[
+    ["B1.1","Convert speed units (m s⁻¹, km s⁻¹, km h⁻¹), distinguish scalar and vector quantities, and calculate average speed/velocity (s = v_avg × t).","E"],
+    ["B1.2","Sketch and interpret displacement–time graphs (gradient = velocity) and velocity–time graphs (gradient = acceleration, area = displacement).","E"],
+    ["B1.3","Select and apply all four uniform acceleration (SUVAT) equations (v = u + at, s = ((u+v)/2)t, s = ut + ½at², v² = u² + 2as) and explain accelerometer applications.","E"]
+  ]},
+  { u:"u3", topicKey:"B2", topicLabel:"B2 Forces & Momentum", sec:"B2 Newton's laws, momentum and transport safety", items:[
+    ["B2.1","Apply Newton's First Law, define inertia, mass, and weight (W = mg), and calculate static and dynamic coefficients of friction (F = μN).","E"],
+    ["B2.2","Apply Newton's Second Law (F = ma), calculate linear momentum (p = mv) and impulse force (F = (mv - mu)/t), and explain vehicle impact safety features (airbags, seat belts, helmets, passenger cells, crumple zones).","E"],
+    ["B2.3","Apply Newton's Third Law (action–reaction pairs) and explain fluid drag forces and terminal velocity for falling objects and vehicles.",""]
+  ]},
+  { u:"u3", topicKey:"C1-3", topicLabel:"C1–C3 Circuits & Power", sec:"C1–C3 Electrical circuits, power and domestic electricity", items:[
+    ["C1.1","Identify circuit symbols, connect series and parallel ammeters, voltmeters, and ohmmeters, and apply current/p.d. rules in series and parallel circuits.",""],
+    ["C1.2","Sketch and explain I–V and resistance characteristics of ohmic conductors, filament lamps, diodes, thermistors (NTC), LDRs, photodiodes, and LEDs.",""],
+    ["C2.1","Apply V = IR, P = IV, P = E/t, and E = IVt to electrical components and circuits.","E"],
+    ["C3.1","Calculate domestic electrical energy in kilowatt-hours (kWh = kW × h), determine running costs, and select appropriate fuse ratings.","E"]
+  ]},
+  { u:"u3", topicKey:"C4-5", topicLabel:"C4–C5 Thermal & Latent Heat", sec:"C4–C5 Specific heat capacity and specific latent heat", items:[
+    ["C4.1","Convert between °C and K, describe experimental methods to measure specific heat capacity (c), and apply Q = mcΔT.","E"],
+    ["C5.1","Explain temperature–time heating/cooling curves during phase changes, measure specific latent heat of fusion/vaporisation (L), and apply Q = mL.","E"]
+  ]},
+
+  /* ==================== UNIT 4: PRACTICAL PROCEDURES (INTERNAL — 24 CRITERIA) ==================== */
+  { u:"u4", topicKey:"LA-A", topicLabel:"Learning Aim A", sec:"Learning Aim A: Chemical concentration & organic purity (A1–A4)", items:[
+    ["A.P1","Demonstrate accurate procedures to prepare, dilute, and calculate correctly the concentration of a standard solution (calibration of balances & volumetric glassware).","PR"],
+    ["A.P2","Use practical techniques (TLC/paper chromatography and melting point determination) to estimate the purity of an organic solid.","PR"],
+    ["A.M1","Demonstrate procedures and volumetric techniques in titration (concordant titres, stoichiometric ratios) to determine accurately the concentration of solutions used.","MR"],
+    ["A.M2","Explain the scientific principles underpinning chromatography (stationary/mobile phases, Rf values) and melting point analysis used to estimate purity.","M"],
+    ["A.D1","Evaluate the procedures and volumetric techniques used in titration in relation to their accuracy, percentage equipment error, and reliability.","D"],
+    ["A.D2","Evaluate the accuracy of the estimates of the purity of a solid organic compound (comparing mixed melting point and Rf with literature data).","D"]
+  ]},
+  { u:"u4", topicKey:"LA-B", topicLabel:"Learning Aim B", sec:"Learning Aim B: Colorimetry & plant growth/distribution (B1–B2)", items:[
+    ["B.P3","Carry out procedures to calibrate equipment (filter/wavelength selection, blank solution, serial dilutions) used for colorimetry.","PR"],
+    ["B.P4","Carry out an investigation into the factors which affect the distribution and growth of plants (quadrat fieldwork, light, nutrients, competition).","PR"],
+    ["B.M3","Accurately use colorimetry calibration curves (absorbance 0–1 / linear trendline) to determine the concentration of an unknown solution.","MR"],
+    ["B.M4","Analyse plant characteristics using dissection and high/low-power light microscopy with a graticule to produce annotated tissue images.","MR"],
+    ["B.D3","Evaluate the results from a practical colorimetry technique, identifying sources of error and reliability limits.","D"],
+    ["B.D4","Evaluate the practical ecological and microscopy techniques used, suggesting developments and improvements to the methods.","D"]
+  ]},
+  { u:"u4", topicKey:"LA-C", topicLabel:"Learning Aim C", sec:"Learning Aim C: Physical energy transfer procedures (C1–C3)", items:[
+    ["C.P5","Correctly obtain temperature–time data to construct cooling curves for water and a second liquid.","PR"],
+    ["C.P6","Create a circuit using a circuit diagram to take readings of current and voltage and find the resistance of a carbon resistor.","PR"],
+    ["C.P7","Demonstrate how voltage is produced by a solar panel under controlled lighting conditions.","PR"],
+    ["C.M5","Use tangents on cooling curves at five points to determine cooling rates and calculate the specific heat capacity of the second liquid.","ME"],
+    ["C.M6","Use a circuit and micrometer measurements to determine variation of wire resistance with length and cross-sectional area (resistivity).","ME"],
+    ["C.M7","Explain two factors (e.g. distance, angle, light intensity, light colour) that affect the voltage produced by a solar panel.","M"],
+    ["C.D5","Correctly justify the choice of a liquid for given thermal applications based on experimental specific heat capacity and cooling behaviour.","D"],
+    ["C.D6","Evaluate the accuracy of the circuit techniques used (meter calibration, heating effects) and suggest improvements.","D"],
+    ["C.D7","Discuss how the output of solar panels used in commercial or domestic applications could be improved.","D"]
+  ]},
+  { u:"u4", topicKey:"LA-D", topicLabel:"Learning Aim D", sec:"Learning Aim D: Personal laboratory skill review (D1–D3)", items:[
+    ["D.P8","Describe the practical skills, personal responsibilities (H&S, protocols), and interpersonal competencies used in Unit 4.","P"],
+    ["D.M8","Assess what practical skills and personal competencies have developed through feedback and suggest improvements in each area.","M"],
+    ["D.D6","Evaluate the practical skills and personal competencies developed and propose a structured SMART action plan for future progression.","D"]
+  ]},
+
+  /* ==================== UNIT 5: SCIENCE INVESTIGATION SKILLS (OPTIONAL — 18 CRITERIA) ==================== */
+  { u:"u5", topicKey:"LA-AB", topicLabel:"Learning Aims A & B", sec:"Learning Aims A & B: Literature review, proposal & plan (A1–B3)", items:[
+    ["A.P1","Carry out a literature search and review of a chosen scientific area using reliable academic sources and Harvard/Vancouver referencing.","P"],
+    ["A.P2","Produce an adequate proposal for an investigative project that includes background, aims/objectives, and a research hypothesis.","P"],
+    ["B.P3","Produce an appropriate plan for a project, including timeline scheduling, methods, and health & safety resources (PPE, COSHH).","P"],
+    ["A.M1","Analyse the literature search and discuss its relevance to inform the investigative project proposal.","M"],
+    ["A.M2","Produce a detailed proposal for a scientific investigation, including a testable hypothesis and potential limitations (resources, participants, time).","M"],
+    ["B.M3","Produce a realistic plan for a project, including full risk assessments, ethical considerations, sampling strategy, and contingency planning.","M"],
+    ["AB.D1","Evaluate different investigative approaches available for the project, justifying the chosen hypothesis, proposal, and proposed data presentation/analysis techniques.","D"]
+  ]},
+  { u:"u5", topicKey:"LA-C", topicLabel:"Learning Aim C", sec:"Learning Aim C: Practical execution & statistical analysis (C1–C3)", items:[
+    ["C.P4","Assemble relevant apparatus/equipment and materials, and carry out the project safely adhering to risk analysis and local rules.","PR"],
+    ["C.P5","Present the results obtained in a structured logbook/tables/graphs using appropriate descriptive statistics (mean, median, mode, SD, SE).","PE"],
+    ["C.M4","Use practical procedures and calibration techniques skilfully to produce accurate and reliable results that test the hypothesis.","MR"],
+    ["C.M5","Test the significance of results by using appropriate inferential statistical analysis (t-test or chi-square test at 95% and 99% confidence levels).","ME"],
+    ["C.D2","Analyse the effectiveness of practical procedures and techniques, justifying any modifications or remedial changes made.","D"]
+  ]},
+  { u:"u5", topicKey:"LA-D", topicLabel:"Learning Aim D", sec:"Learning Aim D: Scientific report & skill evaluation (D1–D3)", items:[
+    ["D.P6","Produce a report of the findings using scientific terminology and protocol (past tense, passive voice, third person) and draw conclusions.","P"],
+    ["D.P7","Summarise skills developed in the investigative project undertaken (time management, teamwork, organisation, H&S).","P"],
+    ["D.M6","Produce a formatted scientific report of the findings, correctly using scientific terminology, referencing, and protocol to draw valid conclusions.","M"],
+    ["D.M7","Discuss the importance of skills developed during the project to the achievement of the project's objectives.","M"],
+    ["D.D3","Evaluate the conclusions of the project and its practical aspects, discussing limitations, errors, improvements, and extensions for further research.","D"],
+    ["D.D4","Evaluate the skills used during the project and suggest realistic improvements for future scientific work.","D"]
+  ]},
+
+  /* ==================== UNIT 6: CONTEMPORARY ISSUES IN SCIENCE (OPTIONAL — 14 CRITERIA) ==================== */
+  { u:"u6", topicKey:"LA-A", topicLabel:"Learning Aim A", sec:"Learning Aim A: Contemporary scientific issues & impacts (A1–A2)", items:[
+    ["A.P1","Carry out a literature search on chosen contemporary scientific developments (climate change, food security, clean energy, health for all, medical treatments) and summarise research.","P"],
+    ["A.P2","Describe the effects of chosen scientific developments on society.","P"],
+    ["A.P3","Describe the effects of chosen scientific developments on the environment (biotic and abiotic factors).","P"],
+    ["A.M1","Explain the social, economic, ethical, and environmental effects of two scientific developments on society and the environment.","M"],
+    ["A.D1","Evaluate the effects of two scientific developments on society and the environment, weighing benefits, risks, and ethical conflicts.","D"]
+  ]},
+  { u:"u6", topicKey:"LA-B", topicLabel:"Learning Aim B", sec:"Learning Aim B: Effect of organisations on science (B1–B3)", items:[
+    ["B.P4","Describe the role of governmental and global organisations (e.g. UN, WHO, G7, UKRI, DEFRA, DHSC, MHRA, Environment Agency) in contemporary scientific issues.","P"],
+    ["B.P5","Describe the role that non-governmental organisations (learned societies RSB/RSC/IOP, charities, pressure groups, think tanks) have on contemporary scientific issues.","P"],
+    ["B.P6","Describe the role of business organisations including multinationals (utilities, pharma, agriculture, food/tobacco) in connection with contemporary scientific issues.","P"],
+    ["B.M2","Explain the impact that different governmental, NGO, and business organisations have on contemporary scientific issues.","M"],
+    ["B.D2","Evaluate the impact that different organisations have on contemporary scientific issues, comparing influence, funding, and regulation.","D"]
+  ]},
+  { u:"u6", topicKey:"LA-C", topicLabel:"Learning Aim C", sec:"Learning Aim C: Evaluating & reporting scientific information (C1–C3)", items:[
+    ["C.P7","Explain how a scientific issue is reported and presented across different media (journals, newspapers, TV, social media) for different target audiences.","P"],
+    ["C.P8","Explain how the reporting of contemporary science issues can be interpreted as valid and reliable (sample size, bias, peer review, misinformation/disinformation).","P"],
+    ["C.M3","Produce an article which discusses a scientific issue for a general audience, using accurate data/visuals and Harvard/Vancouver referencing.","M"],
+    ["C.D3","Produce an article which evaluates a scientific issue for a professional audience, using selected sources, critical evaluation of evidence, and further research.","D"]
+  ]}
+];
+
+const STATEMENTS = [];
+const STATEMENT_MAP = new Map();
+SPEC_SECTIONS.forEach((secObj, sIdx) => {
+  secObj.items.forEach(([code, text, flags]) => {
+    const f = flags || "";
+    const id = `${secObj.u}_s${sIdx}_${code.replace(/[^a-zA-Z0-9]/g, "")}`;
+    const st = {
+      id,
+      unit: secObj.u,
+      topicKey: secObj.topicKey,
+      topicLabel: secObj.topicLabel,
+      assess: UNITS_META[secObj.u].assess,
+      section: secObj.sec,
+      code,
+      text,
+      isPass: f.includes("P"),
+      isMerit: f.includes("M"),
+      isDist: f.includes("D"),
+      isPrac: f.includes("R"),
+      isMath: f.includes("E")
+    };
+    STATEMENTS.push(st);
+    STATEMENT_MAP.set(id, st);
+  });
+});
+
+/* Backward-compatibility migration for v2_2 grouped statement IDs */
+const LEGACY_ID_MAP = {
+  "u1_s0_A112": "u1_s0_A112a",
+  "u1_s3_B11B12": "u1_s3_B11",
+  "u1_s3_B21": "u1_s3_B21a",
+  "u1_s3_B22B23": "u1_s3_B22",
+  "u1_s4_B31B33": "u1_s4_B31",
+  "u1_s4_B41B42": "u1_s4_B41",
+  "u1_s4_B51B53": "u1_s4_B51",
+  "u1_s5_C11C13": "u1_s5_C11",
+  "u1_s5_C21C23": "u1_s5_C21",
+  "u1_s6_C31C33": "u1_s6_C31",
+  "u1_s6_C34C35": "u1_s6_C34",
+  "u2_s0_A11": "u2_s0_A11a",
+  "u2_s0_A13": "u2_s0_A13a",
+  "u2_s1_B11B14": "u2_s1_B11",
+  "u2_s1_B16B18": "u2_s1_B16",
+  "u2_s2_C12": "u2_s2_C12a",
+  "u2_s2_C13C19": "u2_s2_C13",
+  "u2_s3_D11": "u2_s3_D11a",
+  "u2_s3_D12": "u2_s3_D12a",
+  "u2_s3_D13": "u2_s3_D13a",
+  "u2_s3_D14D16": "u2_s3_D14",
+  "u2_s4_E11E16": "u2_s4_E11",
+  "u2_s4_E17": "u2_s4_E14",
+  "u2_s4_E18E110": "u2_s4_E18",
+  "u3_s0_A11A14": "u3_s0_A11",
+  "u3_s0_A21A23": "u3_s1_A21",
+  "u3_s0_A31A33": "u3_s1_A31",
+  "u3_s1_B11B14": "u3_s2_B11",
+  "u3_s1_B21B23": "u3_s3_B21",
+  "u3_s1_B24B27": "u3_s3_B22",
+  "u3_s2_C11C14": "u3_s4_C11",
+  "u3_s2_C21C33": "u3_s4_C21",
+  "u3_s2_C41C52": "u3_s5_C41"
+};
+
+/* St Romero's Crest SVG */
+const FALLBACK_LOGO_SVG = `
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="St Romero's Science Emblem">
+  <circle cx="60" cy="60" r="57" fill="#991b1b" stroke="#1f2937" stroke-width="4"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+  <path d="M54 26 h12 v28 h15 c11 0 18 6 18 16 c0 8 -5 14 -14 16 l15 16 h-15 l-14 -16 h-5 v16 h-12 v-34 h-22 v-12 h22 z M66 64 v12 h12 c5 0 8 -2 8 -6 s-3 -6 -8 -6 z" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+</svg>`;
+
+/* ============================================================================
+   STATE & PERSISTENCE
+   ============================================================================ */
+const STORAGE_KEY = "st_romeros_btec_applied_science_v1";
+const REFRESH_DAYS = 21;
+
+let state = {
+  theme: "light",
+  yearGroup: "Y12",
+  optionalUnit: "u5",   // "u5" | "u6"
+  unit: "dashboard",    // "dashboard" | "u1".."u6"
+  assessFilter: "all",  // "all" | "external" | "internal"
+  search: "",
+  chip: "all",          // "all"|"R"|"A"|"G"|"U"|"refresh"|"P"|"M"|"D"|"notes"
+  studentName: "",
+  studentClass: "",
+  redsConquered: 0,
+  ratings: {},
+  notes: {},
+  openSections: {},
+  openNotes: {},
+  showUnitVisual: true
+};
+
+function migrateLegacyKeys(obj) {
+  if (!obj || typeof obj !== "object") return {};
+  const out = {};
+  Object.entries(obj).forEach(([k, v]) => {
+    const mapped = STATEMENT_MAP.has(k) ? k : (LEGACY_ID_MAP[k] || k);
+    if (STATEMENT_MAP.has(mapped) && !(mapped in out)) out[mapped] = v;
+  });
+  return out;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed };
+      state.ratings = migrateLegacyKeys(state.ratings);
+      state.notes = migrateLegacyKeys(state.notes);
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      theme: state.theme,
+      yearGroup: state.yearGroup,
+      optionalUnit: state.optionalUnit,
+      studentName: state.studentName,
+      studentClass: state.studentClass,
+      redsConquered: state.redsConquered,
+      ratings: state.ratings,
+      notes: state.notes,
+      showUnitVisual: state.showUnitVisual
+    }));
+  } catch (e) {}
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function isDueForRefresh(id) {
+  const r = state.ratings[id];
+  if (!r || r.val !== "G" || !r.updated) return false;
+  return (Date.now() - r.updated) / (1000 * 60 * 60 * 24) >= REFRESH_DAYS;
+}
+
+function getEligibleStatements(unitFilter = null, assessFilter = null) {
+  const excludedOpt = state.optionalUnit === "u5" ? "u6" : "u5";
+  return STATEMENTS.filter(st => {
+    if (st.unit === excludedOpt) return false;
+    if (unitFilter && unitFilter !== "dashboard" && st.unit !== unitFilter) return false;
+    if (assessFilter && assessFilter !== "all" && st.assess !== assessFilter) return false;
+    return true;
+  });
+}
+
+function computeStats(list) {
+  let r = 0, a = 0, g = 0, u = 0, refresh = 0;
+  list.forEach(st => {
+    const rec = state.ratings[st.id];
+    if (!rec) u++;
+    else if (rec.val === "R") r++;
+    else if (rec.val === "A") a++;
+    else if (rec.val === "G") { g++; if (isDueForRefresh(st.id)) refresh++; }
+  });
+  const total = list.length || 1;
+  return {
+    total: list.length, r, a, g, u, rated: r + a + g, refresh,
+    rPct: (r / total) * 100, aPct: (a / total) * 100, gPct: (g / total) * 100,
+    readiness: Math.round(((g + a * 0.5) / total) * 100)
+  };
+}
+
+function getRevisionLinks(unit, secName) {
+  const uMeta = UNITS_META[unit];
+  const q = encodeURIComponent(`BTEC Applied Science ${uMeta.title} ${secName}`);
+  return [
+    { label: "Physics & Maths Tutor", url: "https://www.physicsandmathstutor.com/" },
+    { label: "Save My Exams", url: "https://www.savemyexams.com/" },
+    { label: "YouTube Revision", url: `https://www.youtube.com/results?search_query=${q}` },
+    { label: "Pearson BTEC Hub", url: "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-2025.html" }
+  ];
+}
+
+/* ============================================================================
+   INTERACTIVE VISUAL PROGRESS ENGINE (UPDATED FOR INDIVIDUAL STATEMENTS)
+   1) Unit 1: Biology Mastery Tree (39 leaves across 7 swaying branches & sub-twigs)
+   2) Unit 2: Chemistry Mastery Periodic Table (35 element tiles in 13-col layout)
+   3) Unit 3: Physics National Grid Circuit (18 circuit nodes across 6 live PCB rails)
+   ============================================================================ */
+function getNodeColors(stmtId) {
+  const rec = state.ratings[stmtId];
+  const isDark = state.theme === "dark";
+  if (!rec) {
+    return {
+      fill: isDark ? "#3b4354" : "#cbd5e1",
+      stroke: isDark ? "#525d73" : "#94a3b8",
+      text: isDark ? "#cbd5e1" : "#475569",
+      due: false
+    };
+  }
+  if (rec.val === "R") {
+    return { fill: isDark ? "#ef4444" : "#dc2626", stroke: isDark ? "#fca5a5" : "#991b1b", text: "#ffffff", due: false };
+  }
+  if (rec.val === "A") {
+    return { fill: isDark ? "#f59e0b" : "#d97706", stroke: isDark ? "#fde68a" : "#92400e", text: "#ffffff", due: false };
+  }
+  const due = isDueForRefresh(stmtId);
+  return {
+    fill: isDark ? "#22c55e" : "#16a34a",
+    stroke: due ? (isDark ? "#fbbf24" : "#d97706") : (isDark ? "#86efac" : "#14532d"),
+    text: "#ffffff",
+    due
+  };
+}
+
+function getUnitTopicGroups(unitId) {
+  const sections = SPEC_SECTIONS.filter(s => s.u === unitId);
+  return sections.map(secObj => {
+    const items = STATEMENTS.filter(st => st.unit === unitId && st.topicKey === secObj.topicKey);
+    return {
+      code: secObj.topicKey,
+      title: secObj.topicLabel,
+      fullSec: secObj.sec,
+      items
+    };
+  });
+}
+
+function quadBez(p0, p1, p2, t) {
+  const mt = 1 - t;
+  const x = mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0];
+  const y = mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1];
+  const dx = 2 * mt * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]);
+  const dy = 2 * mt * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]);
+  const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+  return { x, y, angle };
+}
+
+/* 1. UNIT 1: BIOLOGY MASTERY TREE SVG (39 Leaves Across 7 Swaying Branches & Sub-Twigs) */
+function buildBiologyTreeSVG(interactiveNodes = true) {
+  const isDark = state.theme === "dark";
+  const bark = isDark ? "#8d6e53" : "#78553a";
+  const barkDark = isDark ? "#6d523c" : "#5c3f28";
+  const groundFill = isDark ? "rgba(34,197,94,0.12)" : "rgba(22,163,74,0.12)";
+  const groups = getUnitTopicGroups("u1");
+
+  const branchConfigs = {
+    "A1": {
+      lbl: [30, 174], aura: [106, 174, 52], pivot: [214, 198], delay: 0.0, dur: 2.35,
+      curves: [
+        { p0: [214, 198], p1: [138, 186], p2: [54, 174], w: 5.2 },
+        { p0: [168, 190], p1: [126, 160], p2: [80, 142], w: 3.0 },
+        { p0: [142, 186], p1: [102, 200], p2: [64, 212], w: 2.8 }
+      ]
+    },
+    "A2": {
+      lbl: [40, 108], aura: [118, 114, 48], pivot: [215, 176], delay: 0.28, dur: 2.25,
+      curves: [
+        { p0: [215, 176], p1: [146, 144], p2: [68, 110], w: 5.2 },
+        { p0: [164, 150], p1: [130, 112], p2: [98, 82], w: 3.0 }
+      ]
+    },
+    "A3": {
+      lbl: [94, 40], aura: [152, 74, 46], pivot: [217, 156], delay: 0.56, dur: 2.15,
+      curves: [
+        { p0: [217, 156], p1: [166, 106], p2: [112, 54], w: 4.8 },
+        { p0: [182, 118], p1: [160, 80], p2: [144, 42], w: 2.8 },
+        { p0: [160, 96], p1: [128, 86], p2: [98, 80], w: 2.4 }
+      ]
+    },
+    "B1-2": {
+      lbl: [176, 15], aura: [194, 58, 40], pivot: [219, 146], delay: 0.84, dur: 2.05,
+      curves: [
+        { p0: [219, 146], p1: [200, 90], p2: [182, 30], w: 4.4 },
+        { p0: [205, 106], p1: [180, 76], p2: [158, 50], w: 2.6 }
+      ]
+    },
+    "B3-5": {
+      lbl: [276, 16], aura: [258, 62, 48], pivot: [221, 146], delay: 1.12, dur: 2.1,
+      curves: [
+        { p0: [221, 146], p1: [244, 90], p2: [268, 32], w: 4.6 },
+        { p0: [236, 104], p1: [232, 66], p2: [228, 28], w: 2.8 },
+        { p0: [248, 86], p1: [276, 68], p2: [302, 54], w: 2.4 }
+      ]
+    },
+    "C1-2": {
+      lbl: [396, 98], aura: [316, 108, 54], pivot: [224, 168], delay: 1.4, dur: 2.25,
+      curves: [
+        { p0: [224, 168], p1: [294, 134], p2: [370, 100], w: 5.2 },
+        { p0: [264, 148], p1: [296, 104], p2: [324, 62], w: 3.0 }
+      ]
+    },
+    "C3": {
+      lbl: [408, 174], aura: [326, 172, 50], pivot: [225, 192], delay: 1.68, dur: 2.35,
+      curves: [
+        { p0: [225, 192], p1: [302, 180], p2: [380, 168], w: 5.2 },
+        { p0: [274, 184], p1: [316, 156], p2: [354, 136], w: 3.0 }
+      ]
+    }
+  };
+
+  let branchesSVG = "";
+  groups.forEach(g => {
+    const cfg = branchConfigs[g.code];
+    if (!cfg) return;
+    const stStats = computeStats(g.items);
+    const greenRatio = stStats.total ? (stStats.g / stStats.total) : 0;
+    const auraColor = greenRatio > 0.5
+      ? (isDark ? "rgba(34,197,94,0.16)" : "rgba(22,163,74,0.14)")
+      : (isDark ? "rgba(148,163,184,0.07)" : "rgba(148,163,184,0.11)");
+
+    let inner = `<circle cx="${cfg.aura[0]}" cy="${cfg.aura[1]}" r="${cfg.aura[2]}" fill="${auraColor}"/>`;
+    cfg.curves.forEach(c => {
+      inner += `<path d="M ${c.p0[0]},${c.p0[1]} Q ${c.p1[0]},${c.p1[1]} ${c.p2[0]},${c.p2[1]}" fill="none" stroke="${bark}" stroke-width="${c.w}" stroke-linecap="round"/>`;
+    });
+
+    const weights = cfg.curves.map((_, idx) => idx === 0 ? 1.45 : 1.0);
+    const totalW = weights.reduce((a, b) => a + b, 0);
+    let cursor = 0;
+
+    cfg.curves.forEach((c, cIdx) => {
+      const share = cIdx === cfg.curves.length - 1
+        ? g.items.length - cursor
+        : Math.max(1, Math.round((weights[cIdx] / totalW) * g.items.length));
+      const slice = g.items.slice(cursor, cursor + share);
+      cursor += slice.length;
+
+      slice.forEach((st, i) => {
+        const count = slice.length;
+        const t = count === 1 ? 0.82 : (0.30 + (i / (count - 1)) * 0.68);
+        const pt = quadBez(c.p0, c.p1, c.p2, t);
+        const side = (i % 2 === 0) ? 1 : -1;
+        const isTip = (i === count - 1);
+        const perpRad = ((pt.angle + side * 90) * Math.PI) / 180;
+        const offsetDist = isTip ? 4.2 : (6.4 + (i % 2) * 1.4);
+        const lx = pt.x + (isTip ? Math.cos((pt.angle * Math.PI) / 180) * 4.8 : Math.cos(perpRad) * offsetDist);
+        const ly = pt.y + (isTip ? Math.sin((pt.angle * Math.PI) / 180) * 4.8 : Math.sin(perpRad) * offsetDist);
+        const leafRot = isTip ? (pt.angle + 90) : (pt.angle + side * 48 + 90);
+
+        const col = getNodeColors(st.id);
+        const leafAttrs = interactiveNodes
+          ? `class="viz-node" data-stmt-id="${st.id}" tabindex="0" onmouseenter="showVizTooltip(event,'${st.id}')" onmousemove="moveVizTooltip(event)" onmouseleave="hideVizTooltip()" onclick="handleVizNodeClick('${st.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleVizNodeClick('${st.id}');}"`
+          : "";
+        inner += `<g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${leafRot.toFixed(1)})">
+          <path ${leafAttrs}
+            d="M 0,-5.4 C 3.6,-2.2 3.6,2.2 0,5.4 C -3.6,2.2 -3.6,-2.2 0,-5.4 Z"
+            fill="${col.fill}" stroke="${col.stroke}" stroke-width="${col.due ? 1.4 : 0.9}"/>
+        </g>`;
+      });
+    });
+
+    inner += `<text class="viz-lbl" x="${cfg.lbl[0]}" y="${cfg.lbl[1]}" text-anchor="middle">${g.code}</text>`;
+    branchesSVG += `<g class="bio-branch" style="transform-origin:${cfg.pivot[0]}px ${cfg.pivot[1]}px;animation-duration:${cfg.dur}s;animation-delay:-${cfg.delay}s;">${inner}</g>`;
+  });
+
+  return `
+    <svg viewBox="0 0 440 275" role="img" aria-label="Unit 1 Biology Mastery Tree with 39 individual specification leaves across A1 to C3">
+      <ellipse cx="220" cy="256" rx="135" ry="12" fill="${groundFill}"/>
+      <path d="M 208,248 Q 190,255 168,258 M 214,250 Q 204,258 194,262 M 232,248 Q 250,255 272,258 M 226,250 Q 236,258 246,262" fill="none" stroke="${barkDark}" stroke-width="3" stroke-linecap="round"/>
+      ${branchesSVG}
+      <path d="M 207,252 Q 212,202 214,144 L 226,144 Q 228,202 233,252 Z" fill="${bark}" stroke="${barkDark}" stroke-width="1"/>
+      <path d="M 218,246 Q 219,198 220,152" fill="none" stroke="${barkDark}" stroke-width="1.3" opacity="0.55"/>
+    </svg>`;
+}
+
+/* 2. UNIT 2: CHEMISTRY MASTERY PERIODIC TABLE SVG (35 Individual Tiles Across 13-Col Silhouette) */
+function buildChemistryPeriodicTableSVG(interactiveNodes = true) {
+  const isDark = state.theme === "dark";
+  const glowFill = isDark ? "rgba(255, 255, 255, 0.42)" : "rgba(255, 255, 255, 0.78)";
+  const glowStroke = isDark ? "rgba(253, 224, 71, 0.85)" : "rgba(244, 63, 94, 0.65)";
+  const dividerStroke = isDark ? "rgba(148, 163, 184, 0.18)" : "rgba(100, 116, 139, 0.2)";
+
+  const groups = getUnitTopicGroups("u2");
+  const groupMap = new Map(groups.map(g => [g.code, g]));
+
+  // 13-column Periodic Table silhouette accommodating all 35 individual Chemistry statements:
+  // s-block A1 (2 cols x 3 rows = 5 tiles), d-block B1 (3 cols x 2 rows = 6 tiles),
+  // d-block C1 (3 cols x 3 rows = 7 tiles), d-block D1 (3 cols x 3 rows = 9 tiles),
+  // p-block E1 (2 cols x 4 rows = 8 tiles) -> Total = 35 tiles with zero clipping!
+  const mainBlocks = [
+    { code: "A1", col0: 0, w: 2 },
+    { code: "B1", col0: 2, w: 3 },
+    { code: "C1", col0: 5, w: 3 },
+    { code: "D1", col0: 8, w: 3 },
+    { code: "E1", col0: 11, w: 2 }
+  ];
+
+  const pitchX = 31.2;
+  const pitchY = 34.0;
+  const tileW = 28.2;
+  const tileH = 29.5;
+  const xOrigin = 18;
+  const baseRowY = 207;
+
+  let tilesSVG = "";
+  let labelsSVG = "";
+
+  const renderTile = (st, x, y, colIdx, rowIdx) => {
+    const col = getNodeColors(st.id);
+    const delay = ((colIdx * 0.14) + (rowIdx * 0.08)).toFixed(2);
+    const cx = x + tileW / 2;
+    const cy = y + tileH / 2 + 2.3;
+    const tileAttrs = interactiveNodes
+      ? `class="viz-node" data-stmt-id="${st.id}" tabindex="0" onmouseenter="showVizTooltip(event,'${st.id}')" onmousemove="moveVizTooltip(event)" onmouseleave="hideVizTooltip()" onclick="handleVizNodeClick('${st.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleVizNodeClick('${st.id}');}"`
+      : "";
+
+    tilesSVG += `
+      <g ${tileAttrs}>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tileW}" height="${tileH}" rx="3.8"
+          fill="${col.fill}" stroke="${col.stroke}" stroke-width="${col.due ? 1.5 : 0.95}"/>
+        <text class="viz-sub-lbl" style="font-size:6.5px;" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" fill="${col.text}" opacity="0.96">${escapeHTML(st.code)}</text>
+        <rect class="chem-glow-overlay" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tileW}" height="${tileH}" rx="3.8"
+          fill="${glowFill}" stroke="${glowStroke}" stroke-width="1.25" style="animation-delay:-${delay}s;"/>
+      </g>`;
+  };
+
+  mainBlocks.forEach(blk => {
+    const g = groupMap.get(blk.code);
+    if (!g || !g.items.length) return;
+    const rows = Math.ceil(g.items.length / blk.w);
+
+    g.items.forEach((st, idx) => {
+      const rFromBottom = Math.floor(idx / blk.w);
+      let cOffset = idx % blk.w;
+      if (blk.code === "E1" && rFromBottom === rows - 1 && g.items.length % blk.w !== 0) {
+        cOffset = blk.w - 1 - cOffset;
+      }
+      const colIdx = blk.col0 + cOffset;
+      const rowIdx = 5 - rFromBottom;
+      const x = xOrigin + colIdx * pitchX;
+      const y = baseRowY - (rFromBottom + 1) * pitchY;
+      renderTile(st, x, y, colIdx, rowIdx);
+    });
+
+    const lblX = xOrigin + (blk.col0 * pitchX) + ((blk.w - 1) * pitchX + tileW) / 2;
+    const lblY = baseRowY - rows * pitchY - 8;
+    labelsSVG += `<text class="viz-lbl" style="font-size:9.5px;" x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle">${blk.code}</text>`;
+  });
+
+  // Bottom f-block style family key bar
+  const familyChips = [
+    { code: "A1", name: "Atomic", x: 56 },
+    { code: "B1", name: "Bonding", x: 138 },
+    { code: "C1", name: "Period 3", x: 220 },
+    { code: "D1", name: "Physical", x: 302 },
+    { code: "E1", name: "Organic", x: 384 }
+  ];
+
+  const fBarSVG = familyChips.map(fc => {
+    const g = groupMap.get(fc.code);
+    const stStats = g ? computeStats(g.items) : { readiness: 0 };
+    return `
+      <rect x="${fc.x - 36}" y="228" width="72" height="22" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/>
+      <text x="${fc.x}" y="242" text-anchor="middle" font-size="7.3" font-weight="800" fill="var(--text-muted)">${fc.code}: ${fc.name} (${stStats.readiness}%)</text>
+    `;
+  }).join("");
+
+  return `
+    <svg viewBox="0 0 440 275" role="img" aria-label="Unit 2 Chemistry Mastery Periodic Table with 35 individual element tiles across A1 to E1">
+      <line x1="18" y1="217" x2="422" y2="217" stroke="${dividerStroke}" stroke-width="1" stroke-dasharray="3 3"/>
+      ${tilesSVG}
+      ${labelsSVG}
+      ${fBarSVG}
+      <text x="220" y="267" text-anchor="middle" font-size="7.4" font-weight="700" fill="var(--text-muted)" opacity="0.8">
+        Unit 2 Mastery Periodic Table (35 Statements) &bull; Click any element tile to open specification statement
+      </text>
+    </svg>`;
+}
+
+/* 3. UNIT 3: PHYSICS NATIONAL GRID CIRCUIT SVG (18 Circuit Nodes Across 6 Live PCB Rails) */
+function buildPhysicsCircuitSVG(interactiveNodes = true) {
+  const isDark = state.theme === "dark";
+  const pcbGridStroke = isDark ? "rgba(96, 165, 250, 0.08)" : "rgba(37, 99, 235, 0.07)";
+  const traceBaseDefault = isDark ? "#334155" : "#cbd5e1";
+  const busColor = isDark ? "#3b82f6" : "#1d4ed8";
+  const hubBg = isDark ? "#0f172a" : "#eff6ff";
+  const hubStroke = isDark ? "#60a5fa" : "#2563eb";
+  const padStroke = isDark ? "#64748b" : "#94a3b8";
+
+  const groups = getUnitTopicGroups("u3");
+  const groupGap = 8;
+  const availY = 228 - (groups.length - 1) * groupGap;
+  const trackH = availY / Math.max(groups.length, 1);
+
+  let tracesSVG = "";
+  let pulsesSVG = "";
+  let nodesSVG = "";
+  let labelsSVG = "";
+
+  const busX = 76;
+  const nodeStartX = 124;
+  const nodeEndX = 364;
+  const termX = 386;
+  const hubY = 137;
+
+  let curY = 22;
+  let busMinY = 275;
+  let busMaxY = 0;
+
+  groups.forEach((g, bIdx) => {
+    const ty = curY + 0.5 * trackH;
+    busMinY = Math.min(busMinY, ty);
+    busMaxY = Math.max(busMaxY, ty);
+
+    const stStats = computeStats(g.items);
+    let pulseColor = isDark ? "#38bdf8" : "#2563eb";
+    let traceColor = traceBaseDefault;
+    if (stStats.rated > 0) {
+      if (stStats.g / Math.max(stStats.total, 1) >= 0.6) {
+        pulseColor = isDark ? "#4ade80" : "#16a34a";
+        traceColor = isDark ? "rgba(34,197,94,0.38)" : "rgba(22,163,74,0.34)";
+      } else if (stStats.r > stStats.a && stStats.r > stStats.g) {
+        pulseColor = isDark ? "#f87171" : "#dc2626";
+        traceColor = isDark ? "rgba(239,68,68,0.35)" : "rgba(220,38,38,0.3)";
+      } else {
+        pulseColor = isDark ? "#fbbf24" : "#d97706";
+        traceColor = isDark ? "rgba(245,158,11,0.36)" : "rgba(217,119,6,0.32)";
+      }
+    }
+
+    const bendOffset = Math.min(10, Math.abs(ty - hubY) * 0.22);
+    const startBusY = ty < hubY ? ty + bendOffset : ty - bendOffset;
+    const railPath = `M ${busX},${startBusY.toFixed(1)} L ${(busX + 14).toFixed(1)},${ty.toFixed(1)} L ${termX},${ty.toFixed(1)}`;
+
+    tracesSVG += `<path d="${railPath}" fill="none" stroke="${traceColor}" stroke-width="2.2" stroke-linejoin="round"/>`;
+
+    const pulseDur = (1.65 + (bIdx % 3) * 0.16).toFixed(2);
+    const pulseDelay = (bIdx * 0.24).toFixed(2);
+    pulsesSVG += `<path d="${railPath}" pathLength="100" class="phys-pulse-glow" stroke="${pulseColor}" stroke-width="5.5" opacity="0.3" style="animation-duration:${pulseDur}s;animation-delay:-${pulseDelay}s;"/>`;
+    pulsesSVG += `<path d="${railPath}" pathLength="100" class="phys-pulse-core" stroke="${pulseColor}" stroke-width="2.2" opacity="0.95" style="animation-duration:${pulseDur}s;animation-delay:-${pulseDelay}s;"/>`;
+
+    g.items.forEach((st, i) => {
+      const frac = g.items.length === 1 ? 0.5 : (g.items.length === 2 ? (0.28 + i * 0.44) : (i / (g.items.length - 1)));
+      const nx = nodeStartX + frac * (nodeEndX - nodeStartX);
+      const col = getNodeColors(st.id);
+      const nodeAttrs = interactiveNodes
+        ? `class="viz-node" data-stmt-id="${st.id}" tabindex="0" onmouseenter="showVizTooltip(event,'${st.id}')" onmousemove="moveVizTooltip(event)" onmouseleave="hideVizTooltip()" onclick="handleVizNodeClick('${st.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleVizNodeClick('${st.id}');}"`
+        : "";
+
+      nodesSVG += `
+        <g ${nodeAttrs}>
+          <circle cx="${nx.toFixed(1)}" cy="${ty.toFixed(1)}" r="7.0" fill="${col.fill}" stroke="${col.stroke}" stroke-width="${col.due ? 1.7 : 1.05}"/>
+          <text class="viz-sub-lbl" style="font-size:6.1px;" x="${nx.toFixed(1)}" y="${(ty + 14.5).toFixed(1)}" text-anchor="middle" fill="var(--text-muted)">${escapeHTML(st.code)}</text>
+        </g>`;
+    });
+
+    tracesSVG += `<circle cx="${termX}" cy="${ty.toFixed(1)}" r="3.8" fill="${hubBg}" stroke="${pulseColor}" stroke-width="1.6"/>`;
+    labelsSVG += `<text class="viz-lbl" style="font-size:8.4px;" x="414" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${escapeHTML(g.code)}</text>`;
+
+    curY += trackH + groupGap;
+  });
+
+  let gridLines = "";
+  for (let gx = 20; gx <= 420; gx += 28) {
+    gridLines += `<line x1="${gx}" y1="8" x2="${gx}" y2="267" stroke="${pcbGridStroke}" stroke-width="0.8"/>`;
+  }
+  for (let gy = 20; gy <= 260; gy += 28) {
+    gridLines += `<line x1="8" y1="${gy}" x2="432" y2="${gy}" stroke="${pcbGridStroke}" stroke-width="0.8"/>`;
+  }
+
+  return `
+    <svg viewBox="0 0 440 275" role="img" aria-label="Unit 3 Physics National Grid circuit board with 18 individual specification nodes across 6 live rails">
+      ${gridLines}
+      <circle cx="14" cy="14" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+      <circle cx="426" cy="14" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+      <circle cx="14" cy="261" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+      <circle cx="426" cy="261" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+
+      <line x1="${busX}" y1="${Math.max(20, busMinY - 5).toFixed(1)}" x2="${busX}" y2="${Math.min(254, busMaxY + 5).toFixed(1)}" stroke="${busColor}" stroke-width="3.6" stroke-linecap="round" opacity="0.7"/>
+      <line x1="58" y1="${hubY}" x2="${busX}" y2="${hubY}" stroke="${busColor}" stroke-width="3.6"/>
+
+      ${tracesSVG}
+      ${pulsesSVG}
+
+      <g>
+        <rect x="12" y="106" width="48" height="62" rx="9" fill="${hubBg}" stroke="${hubStroke}" stroke-width="1.8"/>
+        <circle class="phys-hub-ring" cx="36" cy="131" r="14" fill="none" stroke="${hubStroke}" stroke-width="1.4"/>
+        <polygon points="38,120 29,133 35,133 33,143 43,129 37,129" fill="${hubStroke}"/>
+        <text x="36" y="156" text-anchor="middle" font-size="6.4" font-weight="800" fill="${hubStroke}">GRID</text>
+        <text x="36" y="163" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--text-muted)">230V AC</text>
+      </g>
+
+      ${nodesSVG}
+      ${labelsSVG}
+    </svg>`;
+}
+
+function buildUnitVisualSVG(unitId, interactiveNodes = true) {
+  if (unitId === "u1") return buildBiologyTreeSVG(interactiveNodes);
+  if (unitId === "u2") return buildChemistryPeriodicTableSVG(interactiveNodes);
+  return buildPhysicsCircuitSVG(interactiveNodes);
+}
+
+function getVisualMeta(unitId) {
+  if (unitId === "u1") {
+    return {
+      icon: "&#127795;",
+      name: "Unit 1: Biology Mastery Tree",
+      unit: "leaves",
+      color: "#16a34a",
+      desc: "39 individual leaves across 7 swaying topic branches (A1–C3) &bull; Click any leaf to jump directly to that specification statement"
+    };
+  }
+  if (unitId === "u2") {
+    return {
+      icon: "&#9883;",
+      name: "Unit 2: Chemistry Mastery Periodic Table",
+      unit: "tiles",
+      color: "#be123c",
+      desc: "35 individual element tiles across 5 topic blocks (A1–E1) &bull; Click any tile to jump directly to that specification statement"
+    };
+  }
+  return {
+    icon: "&#9889;",
+    name: "Unit 3: Physics National Grid Circuit",
+    unit: "nodes",
+    color: "#1d4ed8",
+    desc: "18 individual circuit nodes across 6 live power rails (A1–C5) &bull; Click any node to jump directly to that specification statement"
+  };
+}
+
+/* Tooltip & Click Interaction Handlers */
+function showVizTooltip(e, stmtId) {
+  const st = STATEMENT_MAP.get(stmtId);
+  const tip = document.getElementById("viz-tooltip");
+  if (!st || !tip) return;
+
+  const rec = state.ratings[stmtId];
+  const due = isDueForRefresh(stmtId);
+  let statusBadge = `<span style="color:var(--text-muted);font-weight:700;">Unrated</span>`;
+  if (rec?.val === "G") {
+    statusBadge = due
+      ? `<span style="color:var(--rag-a);font-weight:800;">&#10003; Green (Due Refresh &gt;21d)</span>`
+      : `<span style="color:var(--rag-g);font-weight:800;">&#10003; Green (Confident)</span>`;
+  } else if (rec?.val === "A") {
+    statusBadge = `<span style="color:var(--rag-a);font-weight:800;">&#8764; Amber (Developing)</span>`;
+  } else if (rec?.val === "R") {
+    statusBadge = `<span style="color:var(--rag-r);font-weight:800;">&#10005; Red (Needs Revision)</span>`;
+  }
+
+  const uMeta = UNITS_META[st.unit];
+  tip.innerHTML = `
+    <div style="font-size:0.71rem;font-weight:800;color:var(--accent);margin-bottom:2px;">
+      ${uMeta.code} &bull; ${escapeHTML(st.section)}
+    </div>
+    <div style="margin-bottom:5px;"><strong>${escapeHTML(st.code)}</strong> ${escapeHTML(st.text)}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;border-top:1px solid var(--border);padding-top:4px;font-size:0.71rem;">
+      ${statusBadge}
+      <span style="color:var(--text-muted);">Click to open &rarr;</span>
+    </div>
+  `;
+  tip.classList.add("show");
+  moveVizTooltip(e);
+}
+
+function moveVizTooltip(e) {
+  const tip = document.getElementById("viz-tooltip");
+  if (!tip || !tip.classList.contains("show")) return;
+  const pad = 14;
+  const rect = tip.getBoundingClientRect();
+  let x = (e.clientX || 0) + pad;
+  let y = (e.clientY || 0) + pad;
+  if (x + rect.width > window.innerWidth - 10) {
+    x = Math.max(10, (e.clientX || 0) - rect.width - pad);
+  }
+  if (y + rect.height > window.innerHeight - 10) {
+    y = Math.max(10, (e.clientY || 0) - rect.height - pad);
+  }
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
+}
+
+function hideVizTooltip() {
+  const tip = document.getElementById("viz-tooltip");
+  if (tip) tip.classList.remove("show");
+}
+
+function jumpToStatement(unitId, secName, stmtId) {
+  hideVizTooltip();
+  state.unit = unitId;
+  state.search = "";
+  state.chip = "all";
+  const key = `${unitId}_${secName}`.replace(/[^a-zA-Z0-9]/g, "_");
+  state.openSections[key] = true;
+  applyChrome();
+  render();
+  setTimeout(() => {
+    const row = document.getElementById(`stmt-${stmtId}`);
+    if (row) {
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.classList.remove("stmt-highlight");
+      void row.offsetWidth;
+      row.classList.add("stmt-highlight");
+    } else {
+      const acc = document.getElementById(`acc-${key}`);
+      if (acc) acc.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 75);
+}
+
+function handleVizNodeClick(stmtId) {
+  const st = STATEMENT_MAP.get(stmtId);
+  if (!st) return;
+  jumpToStatement(st.unit, st.section, st.id);
+}
+
+function toggleUnitVisual() {
+  state.showUnitVisual = !state.showUnitVisual;
+  saveState();
+  render();
+}
+
+function renderDashboardVisualShowcase() {
+  const externalUnits = ["u1", "u2", "u3"];
+  return `
+    <section aria-label="Interactive unit visual progress trackers">
+      <div class="viz-showcase-grid">
+        ${externalUnits.map(uId => {
+          const meta = getVisualMeta(uId);
+          const sList = getEligibleStatements(uId, "all");
+          const sSt = computeStats(sList);
+          const shortTitle = uId === "u1" ? "Unit 1: Biology" : (uId === "u2" ? "Unit 2: Chemistry" : "Unit 3: Physics");
+          return `
+            <div class="viz-card" role="button" tabindex="0" onclick="setUnit('${uId}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setUnit('${uId}');}" title="Open full-size ${shortTitle} tracker">
+              <div class="viz-card-head">
+                <span class="viz-card-title" style="color:${meta.color}">${meta.icon} ${meta.name}</span>
+                <span style="font-weight:800;font-size:0.92rem;color:${meta.color}">${sSt.readiness}%</span>
+              </div>
+              <div class="viz-svg-wrap">
+                ${buildUnitVisualSVG(uId, false)}
+              </div>
+              <div class="viz-card-sub">
+                <span>${sSt.rated}/${sSt.total} ${meta.unit} &bull; <strong style="color:var(--rag-g)">${sSt.g}G</strong> <strong style="color:var(--rag-a)">${sSt.a}A</strong> <strong style="color:var(--rag-r)">${sSt.r}R</strong></span>
+                <span style="font-weight:700;color:${meta.color};">Open ${shortTitle} &rarr;</span>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>
+    </section>`;
+}
+
+function renderUnitVisualPanel(unitId) {
+  if (!["u1", "u2", "u3"].includes(unitId)) return "";
+  const meta = getVisualMeta(unitId);
+  const topicGroups = getUnitTopicGroups(unitId);
+
+  return `
+    <div class="viz-subject-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <div>
+          <strong style="font-size:0.9rem;color:var(--accent);">${meta.icon} ${meta.name}</strong>
+          <span style="font-size:0.76rem;color:var(--text-muted);margin-left:0.45rem;">${meta.desc}</span>
+        </div>
+        <button class="btn btn-sm" onclick="toggleUnitVisual()">
+          ${state.showUnitVisual ? "Hide Visual &#9652;" : "Show Visual &#9662;"}
+        </button>
+      </div>
+      ${state.showUnitVisual ? `
+        <div class="viz-subject-layout">
+          <div class="viz-svg-wrap">
+            ${buildUnitVisualSVG(unitId, true)}
+          </div>
+          <div>
+            <div style="font-size:0.76rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.45rem;">
+              Topic Breakdown (Click to jump)
+            </div>
+            <div class="viz-topic-list">
+              ${topicGroups.map(g => {
+                const st = computeStats(g.items);
+                return `
+                  <button class="viz-topic-pill" onclick="jumpToSection('${unitId}','${g.fullSec.replace(/'/g, "\\'")}')">
+                    <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(g.title)}</span>
+                    <span style="font-weight:800;color:var(--accent);white-space:nowrap;">${st.readiness}%</span>
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      ` : ""}
+    </div>`;
+}
+
+/* ============================================================================
+   CHROME & NAVIGATION ACTIONS
+   ============================================================================ */
+function applyChrome() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.setAttribute("data-unit", state.unit);
+  document.getElementById("btn-y12").classList.toggle("active", state.yearGroup === "Y12");
+  document.getElementById("btn-y13").classList.toggle("active", state.yearGroup === "Y13");
+  document.getElementById("btn-opt-u5").classList.toggle("active", state.optionalUnit === "u5");
+  document.getElementById("btn-opt-u6").classList.toggle("active", state.optionalUnit === "u6");
+
+  document.getElementById("tab-u5").style.display = state.optionalUnit === "u5" ? "inline-flex" : "none";
+  document.getElementById("tab-u6").style.display = state.optionalUnit === "u6" ? "inline-flex" : "none";
+
+  const optLabel = state.optionalUnit === "u5" ? "Unit 5: Science Investigation Skills" : "Unit 6: Contemporary Issues in Science";
+  document.getElementById("spec-subtitle").textContent = `${state.yearGroup} • Pearson AAQ BTEC National Extended Certificate (610/3965/2) • ${optLabel}`;
+
+  document.getElementById("theme-label").textContent = state.theme === "dark" ? "Light" : "Dark";
+  document.getElementById("theme-icon").innerHTML = state.theme === "dark" ? "&#9728;" : "&#9790;";
+
+  document.querySelectorAll(".sub-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === state.unit));
+  document.querySelectorAll(".paper-pill").forEach(b => b.classList.toggle("active", b.dataset.mode === state.assessFilter));
+  document.getElementById("student-name").value = state.studentName || "";
+  document.getElementById("student-class").value = state.studentClass || "";
+}
+
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyChrome(); render(); }
+function setYearGroup(y) { state.yearGroup = y; saveState(); applyChrome(); render(); }
+function setOptionalUnit(opt) {
+  state.optionalUnit = opt;
+  if ((opt === "u5" && state.unit === "u6") || (opt === "u6" && state.unit === "u5")) state.unit = "dashboard";
+  saveState(); applyChrome(); render();
+}
+function setUnit(u) {
+  state.unit = u;
+  state.search = "";
+  state.chip = "all";
+  if (["u1", "u2", "u3"].includes(u)) state.showUnitVisual = true;
+  applyChrome();
+  render();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+function setAssessFilter(m) { state.assessFilter = m; applyChrome(); render(); }
+function saveStudentName(v) { state.studentName = v; saveState(); }
+function saveStudentClass(v) { state.studentClass = v; saveState(); }
+function setChip(c) { state.chip = c; render(); }
+
+function rateStatement(id, val, fromSprint = false) {
+  const prev = state.ratings[id]?.val || null;
+  if (prev === val) delete state.ratings[id];
+  else {
+    state.ratings[id] = { val, updated: Date.now() };
+    if (prev === "R" && (val === "A" || val === "G")) {
+      state.redsConquered = (state.redsConquered || 0) + 1;
+      showToast(`Red conquered! Total Reds improved: ${state.redsConquered}`);
+    }
+  }
+  saveState(); render();
+  if (fromSprint) renderSprintList();
+}
+
+function toggleNote(id) {
+  state.openNotes[id] = !state.openNotes[id];
+  const box = document.getElementById(`note-box-${id}`);
+  if (box) box.classList.toggle("open", !!state.openNotes[id]);
+}
+function saveNote(id, val) {
+  if (val.trim()) state.notes[id] = val; else delete state.notes[id];
+  saveState();
+  const btn = document.getElementById(`note-btn-${id}`);
+  if (btn) btn.classList.toggle("has-note", !!state.notes[id]);
+}
+function toggleSection(key) {
+  state.openSections[key] = !state.openSections[key];
+  const acc = document.getElementById(`acc-${key}`);
+  if (acc) acc.classList.toggle("open", !!state.openSections[key]);
+}
+function expandAllSections(open) {
+  getEligibleStatements(state.unit, state.assessFilter).forEach(st => {
+    state.openSections[`${st.unit}_${st.section}`.replace(/[^a-zA-Z0-9]/g, "_")] = open;
+  });
+  render();
+}
+function jumpToSection(unit, secName) {
+  state.unit = unit; state.search = ""; state.chip = "all";
+  const key = `${unit}_${secName}`.replace(/[^a-zA-Z0-9]/g, "_");
+  state.openSections[key] = true;
+  applyChrome(); render();
+  setTimeout(() => {
+    const el = document.getElementById(`acc-${key}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 60);
+}
+
+/* ============================================================================
+   RENDERING: DASHBOARD & UNIT VIEWS
+   ============================================================================ */
+function renderRagBarHTML(st, sm = false) {
+  return `<div class="rag-bar ${sm ? "sm" : ""}">
+    <div class="rag-seg-g" style="width:${st.gPct.toFixed(1)}%"></div>
+    <div class="rag-seg-a" style="width:${st.aPct.toFixed(1)}%"></div>
+    <div class="rag-seg-r" style="width:${st.rPct.toFixed(1)}%"></div>
+  </div>`;
+}
+
+function renderRagButtonsHTML(id, currentVal, fromSprint = false) {
+  return ["R","A","G"].map(v => `<button type="button" class="rag-btn ${currentVal === v ? "active" : ""}" data-val="${v}" onclick="rateStatement('${id}','${v}',${fromSprint})">${v}</button>`).join("");
+}
+
+function renderDashboard() {
+  const activeUnits = ["u1","u2","u3","u4", state.optionalUnit];
+  const all = getEligibleStatements(null, state.assessFilter);
+  const overall = computeStats(all);
+
+  // Priority sections
+  const bySec = new Map();
+  all.forEach(st => {
+    const k = `${st.unit}__${st.section}`;
+    if (!bySec.has(k)) bySec.set(k, { unit: st.unit, section: st.section, items: [] });
+    bySec.get(k).items.push(st);
+  });
+  const priorities = [];
+  bySec.forEach(g => {
+    const st = computeStats(g.items);
+    const score = st.r * 3.5 + st.a * 1.1 + st.refresh * 0.9;
+    if (score > 0) priorities.push({ ...g, stats: st, score });
+  });
+  priorities.sort((a, b) => b.score - a.score);
+
+  const unitCardsHTML = activeUnits.map(uId => {
+    const meta = UNITS_META[uId];
+    const st = computeStats(getEligibleStatements(uId, "all"));
+    return `
+      <div class="unit-box" onclick="setUnit('${uId}')">
+        <div class="unit-box-top">
+          <div>
+            <div style="font-size:0.73rem;font-weight:800;color:${meta.color};">${meta.code} &bull; ${meta.glh} GLH</div>
+            <div class="unit-box-title">${escapeHTML(meta.title)}</div>
+          </div>
+          <div class="unit-box-pct" style="color:${meta.color};">${st.readiness}%</div>
+        </div>
+        <span class="unit-meta-pill">${meta.examDetail}</span>
+        ${renderRagBarHTML(st, true)}
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;font-weight:700;">
+          G:${st.g} &bull; A:${st.a} &bull; R:${st.r} &bull; Unrated:${st.u}
+        </div>
+      </div>`;
+  }).join("");
+
+  const prioritiesHTML = priorities.slice(0, 4).map(p => {
+    const meta = UNITS_META[p.unit];
+    const links = getRevisionLinks(p.unit, p.section);
+    return `
+      <div class="priority-card">
+        <div class="priority-top">
+          <div>
+            <div style="font-size:0.73rem;font-weight:800;color:${meta.color};">${meta.code}: ${meta.title}</div>
+            <div class="priority-title">${escapeHTML(p.section)}</div>
+          </div>
+          <button class="btn btn-sm" onclick="jumpToSection('${p.unit}','${p.section.replace(/'/g,"\\'")}')">Open Topic &rarr;</button>
+        </div>
+        <div class="priority-meta">${p.stats.r} Red &bull; ${p.stats.a} Amber &bull; ${p.stats.g}/${p.stats.total} Green</div>
+        ${renderRagBarHTML(p.stats, true)}
+        <div class="revise-links-bar">
+          ${links.map(l => `<a class="rev-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} &#8599;</a>`).join("")}
+        </div>
+      </div>`;
+  }).join("");
+
+  return `
+    <!-- Interactive Animated Visual Progress Guides (Unit 1 Biology Tree, Unit 2 Chemistry Periodic Table, Unit 3 Physics National Grid) -->
+    ${renderDashboardVisualShowcase()}
+
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <div class="stat-label">Overall BTEC Readiness</div>
+        <div class="stat-value">${overall.readiness}%</div>
+        ${renderRagBarHTML(overall, true)}
+        <div class="rag-legend">
+          <span><i class="lg-dot" style="background:var(--rag-g)"></i> ${overall.g} Green</span>
+          <span><i class="lg-dot" style="background:var(--rag-a)"></i> ${overall.a} Amber</span>
+          <span><i class="lg-dot" style="background:var(--rag-r)"></i> ${overall.r} Red</span>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">Specification Coverage</div>
+        <div class="stat-value">${overall.rated} / ${overall.total}</div>
+        <div class="stat-sub">${overall.u} individual statements/criteria unrated across 360 GLH</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">Reds Conquered</div>
+        <div class="stat-value">${state.redsConquered || 0}</div>
+        <div class="stat-sub">Red topics upgraded to Amber or Green</div>
+      </div>
+      <div class="card stat-card clickable" onclick="generateFocusSprint()">
+        <div class="stat-label">Quick Action</div>
+        <div class="stat-value" style="font-size:1.25rem;color:var(--accent);">&#9889; 20-Min Focus Sprint</div>
+        <div class="stat-sub">Click to launch 5 targeted Red/Amber items</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-heading">
+        <h2>&#127891; Qualification Units Overview (360 GLH — 4 Mandatory + 1 Optional)</h2>
+        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">50% External Exam (U1–U3) &bull; 50% Internal NEA (U4 + ${state.optionalUnit.toUpperCase()})</span>
+      </div>
+      <div class="unit-cards-grid">${unitCardsHTML}</div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-heading">
+          <h2>&#127919; Top Revision &amp; NEA Priorities</h2>
+          <button class="btn btn-primary btn-sm" onclick="generateFocusSprint()">&#9889; Start Sprint</button>
+        </div>
+        ${prioritiesHTML ? `<div class="priority-list">${prioritiesHTML}</div>` : `<div class="empty-state">No Red or Amber items yet. Click any visual above or open a unit tab to start RAG rating your individual specification statements and Pass/Merit/Distinction criteria!</div>`}
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-heading">
+          <h2>&#128197; External Exam Windows &amp; Synoptic Links</h2>
+        </div>
+        <div class="priority-list">
+          ${UPCOMING_ASSESSMENTS.map(ex => {
+            const meta = UNITS_META[ex.unit];
+            const days = Math.max(0, Math.ceil((new Date(ex.iso) - new Date()) / (1000*60*60*24)));
+            return `<div class="priority-card" style="border-left-color:${meta.color};">
+              <div class="priority-top">
+                <div class="priority-title">${escapeHTML(ex.label)}</div>
+                <span class="badge">${days} days</span>
+              </div>
+              <div class="priority-meta" style="margin-bottom:0;">Available: ${ex.window}</div>
+            </div>`;
+          }).join("")}
+          <div class="priority-card" style="border-left-color:#0f766e;">
+            <div class="priority-title">Synoptic Assessment Reminder (Unit 4)</div>
+            <div class="priority-meta" style="margin-bottom:0;">Unit 4 internally assessed assignments draw directly on underpinning theory from Units 1, 2, and 3 (titrations, colorimetry, cooling curves, circuits, and solar cells).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderUnitView() {
+  const meta = UNITS_META[state.unit];
+  const allUnit = getEligibleStatements(state.unit, "all");
+  const stats = computeStats(allUnit);
+  const q = state.search.trim().toLowerCase();
+
+  const filtered = allUnit.filter(st => {
+    const val = state.ratings[st.id]?.val || "U";
+    if (state.chip === "R" && val !== "R") return false;
+    if (state.chip === "A" && val !== "A") return false;
+    if (state.chip === "G" && val !== "G") return false;
+    if (state.chip === "U" && val !== "U") return false;
+    if (state.chip === "refresh" && !isDueForRefresh(st.id)) return false;
+    if (state.chip === "P" && !st.isPass) return false;
+    if (state.chip === "M" && !st.isMerit) return false;
+    if (state.chip === "D" && !st.isDist) return false;
+    if (state.chip === "notes" && !state.notes[st.id]) return false;
+    if (q && !(st.text.toLowerCase().includes(q) || st.code.toLowerCase().includes(q) || st.section.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  const sectionsMap = new Map();
+  filtered.forEach(st => {
+    if (!sectionsMap.has(st.section)) sectionsMap.set(st.section, []);
+    sectionsMap.get(st.section).push(st);
+  });
+
+  let sectionsHTML = "";
+  sectionsMap.forEach((items, secName) => {
+    const key = `${state.unit}_${secName}`.replace(/[^a-zA-Z0-9]/g, "_");
+    const isOpen = state.openSections[key] !== false;
+    const secStats = computeStats(items);
+    const links = getRevisionLinks(state.unit, secName);
+
+    sectionsHTML += `
+      <div class="accordion ${isOpen ? "open" : ""}" id="acc-${key}">
+        <button type="button" class="acc-head" onclick="toggleSection('${key}')">
+          <div class="acc-title"><span class="acc-chevron">&#9654;</span> ${escapeHTML(secName)}</div>
+          <div style="display:flex;align-items:center;gap:0.75rem;min-width:190px;">
+            <span style="font-size:0.75rem;font-weight:800;color:var(--text-muted);">${secStats.g}/${secStats.total} G (${secStats.readiness}%)</span>
+            <div style="width:95px;">${renderRagBarHTML(secStats, true)}</div>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="revise-links-bar" style="margin-bottom:0.55rem;">
+            ${links.map(l => `<a class="rev-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} &#8599;</a>`).join("")}
+          </div>
+          ${items.map(st => {
+            const val = state.ratings[st.id]?.val || "";
+            const noteText = state.notes[st.id] || "";
+            const noteOpen = !!state.openNotes[st.id];
+            return `
+              <div class="stmt-row" id="stmt-${st.id}">
+                <div class="stmt-main">
+                  <div><span class="stmt-code">${escapeHTML(st.code)}</span><span class="stmt-text">${escapeHTML(st.text)}</span></div>
+                  <div class="badge-row">
+                    ${st.isPass ? `<span class="badge badge-pass">Pass Criterion</span>` : ""}
+                    ${st.isMerit ? `<span class="badge badge-merit">Merit Criterion</span>` : ""}
+                    ${st.isDist ? `<span class="badge badge-dist">Distinction Criterion</span>` : ""}
+                    ${st.isPrac ? `<span class="badge badge-prac">Practical Procedure</span>` : ""}
+                    ${st.isMath ? `<span class="badge badge-math">Calculation / Data</span>` : ""}
+                    ${isDueForRefresh(st.id) ? `<span class="badge badge-refresh">&#9200; Refresh Due (&gt;21d)</span>` : ""}
+                  </div>
+                  <div class="note-box ${noteOpen ? "open" : ""}" id="note-box-${st.id}">
+                    <textarea placeholder="Add personal revision notes, formulae reminders, or assignment evidence notes..." oninput="saveNote('${st.id}', this.value)">${escapeHTML(noteText)}</textarea>
+                  </div>
+                </div>
+                <div class="stmt-controls">
+                  ${renderRagButtonsHTML(st.id, val, false)}
+                  <button type="button" class="note-btn ${noteText ? "has-note" : ""}" id="note-btn-${st.id}" onclick="toggleNote('${st.id}')">&#128221; Note</button>
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </div>`;
+  });
+
+  const isInternal = meta.assess === "internal";
+
+  return `
+    <div class="card">
+      <div class="section-heading">
+        <div>
+          <div style="font-size:0.76rem;font-weight:800;color:var(--accent);">${meta.code} &bull; ${meta.glh} GLH &bull; ${meta.type} &bull; ${meta.examDetail}</div>
+          <h2>${escapeHTML(meta.title)}</h2>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          ${state.unit === "u3" ? `<button class="btn btn-sm" onclick="openFormulaeModal()">&#128208; Formulae Sheet</button>` : ""}
+          <button class="btn btn-primary btn-sm" onclick="generateFocusSprint()">&#9889; Unit Sprint</button>
+          <button class="btn btn-sm" onclick="expandAllSections(true)">Expand All</button>
+          <button class="btn btn-sm" onclick="expandAllSections(false)">Collapse All</button>
+        </div>
+      </div>
+      ${renderRagBarHTML(stats)}
+      <div class="rag-legend">
+        <span><i class="lg-dot" style="background:var(--rag-g)"></i> ${stats.g} Green</span>
+        <span><i class="lg-dot" style="background:var(--rag-a)"></i> ${stats.a} Amber</span>
+        <span><i class="lg-dot" style="background:var(--rag-r)"></i> ${stats.r} Red</span>
+        <span><i class="lg-dot" style="background:var(--rag-u)"></i> ${stats.u} Unrated (${stats.readiness}% Readiness)</span>
+      </div>
+      ${renderUnitVisualPanel(state.unit)}
+    </div>
+
+    <div class="toolbar">
+      <input type="search" class="text-input" style="flex:1;min-width:220px;" value="${escapeHTML(state.search)}" placeholder="Search ${meta.code} topics, codes, or criteria..." oninput="state.search=this.value; render();">
+      <div class="chips-row">
+        <button class="chip ${state.chip==='all'?'active':''}" onclick="setChip('all')">All (${allUnit.length})</button>
+        <button class="chip ${state.chip==='R'?'active':''}" onclick="setChip('R')">Red (${stats.r})</button>
+        <button class="chip ${state.chip==='A'?'active':''}" onclick="setChip('A')">Amber (${stats.a})</button>
+        <button class="chip ${state.chip==='G'?'active':''}" onclick="setChip('G')">Green (${stats.g})</button>
+        <button class="chip ${state.chip==='U'?'active':''}" onclick="setChip('U')">Unrated (${stats.u})</button>
+        ${isInternal ? `
+          <button class="chip ${state.chip==='P'?'active':''}" onclick="setChip('P')">Pass</button>
+          <button class="chip ${state.chip==='M'?'active':''}" onclick="setChip('M')">Merit</button>
+          <button class="chip ${state.chip==='D'?'active':''}" onclick="setChip('D')">Distinction</button>
+        ` : ""}
+        <button class="chip ${state.chip==='notes'?'active':''}" onclick="setChip('notes')">With Notes</button>
+      </div>
+    </div>
+
+    ${sectionsHTML || `<div class="card empty-state">No statements or criteria match your current filter.</div>`}
+  `;
+}
+
+function render() {
+  const root = document.getElementById("app-root");
+  root.innerHTML = state.unit === "dashboard" ? renderDashboard() : renderUnitView();
+}
+
+/* ============================================================================
+   MODALS: SPRINT, FORMULAE, TEACHER CODE, BACKUP
+   ============================================================================ */
+let currentSprint = [];
+
+function generateFocusSprint() {
+  const pool = getEligibleStatements(state.unit === "dashboard" ? null : state.unit, state.assessFilter);
+  const reds = pool.filter(s => state.ratings[s.id]?.val === "R");
+  const ambers = pool.filter(s => state.ratings[s.id]?.val === "A");
+  const unrated = pool.filter(s => !state.ratings[s.id]);
+  const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+  currentSprint = [...shuffle(reds), ...shuffle(ambers), ...shuffle(unrated)].slice(0, 5);
+  renderSprintList();
+  document.getElementById("sprint-modal").classList.add("open");
+}
+
+function renderSprintList() {
+  const wrap = document.getElementById("sprint-list");
+  if (!currentSprint.length) {
+    wrap.innerHTML = `<div class="empty-state">All items in this unit are Green!</div>`;
+    return;
+  }
+  wrap.innerHTML = currentSprint.map(st => {
+    const meta = UNITS_META[st.unit];
+    const val = state.ratings[st.id]?.val || "";
+    return `
+      <div class="priority-card" style="border-left-color:${meta.color};margin-bottom:0.65rem;">
+        <div style="font-size:0.74rem;font-weight:800;color:${meta.color};margin-bottom:0.2rem;">${meta.code} &bull; ${escapeHTML(st.section)}</div>
+        <div style="font-size:0.86rem;margin-bottom:0.45rem;"><strong>${escapeHTML(st.code)}</strong> ${escapeHTML(st.text)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div style="display:flex;gap:0.3rem;">${renderRagButtonsHTML(st.id, val, true)}</div>
+          <button class="btn btn-sm" onclick="closeModal('sprint-modal'); jumpToStatement('${st.unit}','${st.section.replace(/'/g,"\\'")}','${st.id}')">Open in Unit &rarr;</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function openFormulaeModal() {
+  renderFormulaeTable("");
+  document.getElementById("formulae-modal").classList.add("open");
+}
+
+function renderFormulaeTable(q) {
+  const query = q.trim().toLowerCase();
+  const rows = UNIT3_FORMULAE.filter(f => !query || f.topic.toLowerCase().includes(query) || f.words.toLowerCase().includes(query) || f.sym.toLowerCase().includes(query));
+  document.getElementById("formulae-table-wrap").innerHTML = `
+    <table class="eq-table">
+      <thead><tr><th>Topic</th><th>Formula in Words</th><th>Symbols</th></tr></thead>
+      <tbody>
+        ${rows.map(f => `<tr><td style="font-weight:800;white-space:nowrap;">${escapeHTML(f.topic)}</td><td>${escapeHTML(f.words)}</td><td class="eq-sym">${escapeHTML(f.sym)}</td></tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+
+function openShareModal() {
+  const payload = {
+    app: "St Romero's BTEC Applied Science Tracker",
+    n: state.studentName,
+    cl: state.studentClass,
+    y: state.yearGroup,
+    opt: state.optionalUnit,
+    rc: state.redsConquered,
+    r: state.ratings
+  };
+  const code = "SRBTEC1:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  document.getElementById("share-code-box").value = code;
+  document.getElementById("share-modal").classList.add("open");
+}
+
+function copyShareCode() {
+  const box = document.getElementById("share-code-box");
+  box.select();
+  navigator.clipboard?.writeText(box.value);
+  showToast("Progress Code copied to clipboard!");
+}
+
+function restoreFromShareCode() {
+  try {
+    const raw = document.getElementById("restore-code-box").value.trim();
+    if (!raw.startsWith("SRBTEC1:")) throw new Error("Invalid prefix");
+    const data = JSON.parse(decodeURIComponent(escape(atob(raw.slice(8)))));
+    state.ratings = migrateLegacyKeys(data.r || {});
+    state.studentName = data.n || state.studentName;
+    state.studentClass = data.cl || state.studentClass;
+    state.yearGroup = data.y || state.yearGroup;
+    state.optionalUnit = data.opt || state.optionalUnit;
+    state.redsConquered = data.rc || 0;
+    saveState(); applyChrome(); render(); closeModal("share-modal");
+    showToast("Progress restored from code!");
+  } catch (e) {
+    alert("Invalid Progress Code. Make sure it starts with SRBTEC1:");
+  }
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  const safe = (state.studentName || "student").replace(/[^a-z0-9]/gi, "_").toLowerCase();
+  a.href = URL.createObjectURL(blob);
+  a.download = `st_romeros_btec_science_${safe}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("JSON backup downloaded!");
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data.ratings) throw new Error("Bad format");
+      state = { ...state, ...data };
+      state.ratings = migrateLegacyKeys(state.ratings);
+      state.notes = migrateLegacyKeys(state.notes);
+      saveState(); applyChrome(); render();
+      showToast("Backup restored successfully!");
+    } catch (e) {
+      alert("Invalid backup JSON file.");
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = "";
+}
+
+function resetProgress() {
+  if (!confirm("Reset all BTEC RAG ratings, notes, and Reds Conquered counter? Export a backup first if needed.")) return;
+  state.ratings = {}; state.notes = {}; state.redsConquered = 0;
+  saveState(); render(); showToast("Tracker progress reset.");
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+/* Boot */
+loadState();
+document.getElementById("header-logo-wrap").innerHTML = FALLBACK_LOGO_SVG;
+applyChrome();
+render();
+</script>
+</body>
+</html>
