@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BTEC Science Tracker">
-<title>St Romero's BTEC Level 3 Applied Science Tracker</title>
+<meta name="apple-mobile-web-app-title" content="BTEC Science Tracker v3">
+<title>St Romero's BTEC Level 3 Applied Science Tracker (v3 — RAG, UMS &amp; 2027 Exams)</title>
 <style>
   :root {
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --bg: #f4f5f7;
     --surface: #ffffff;
     --surface-2: #f8f9fb;
@@ -40,6 +41,26 @@
     --rag-g-border: #86efac;
     --rag-u: #cbd5e1;
 
+    /* Grade & UMS Semantic Tokens (Light Mode) */
+    --grade-u: #64748b;
+    --grade-u-bg: rgba(100, 116, 139, 0.12);
+    --grade-u-border: rgba(100, 116, 139, 0.35);
+    --grade-n: #e11d48;
+    --grade-n-bg: rgba(225, 29, 72, 0.11);
+    --grade-n-border: rgba(225, 29, 72, 0.35);
+    --grade-p: #0284c7;
+    --grade-p-bg: rgba(2, 132, 199, 0.11);
+    --grade-p-border: rgba(2, 132, 199, 0.35);
+    --grade-m: #7c3aed;
+    --grade-m-bg: rgba(124, 58, 237, 0.11);
+    --grade-m-border: rgba(124, 58, 237, 0.35);
+    --grade-d: #059669;
+    --grade-d-bg: rgba(5, 150, 105, 0.12);
+    --grade-d-border: rgba(5, 150, 105, 0.38);
+    --grade-ds: #d97706;
+    --grade-ds-bg: rgba(217, 119, 6, 0.13);
+    --grade-ds-border: rgba(217, 119, 6, 0.42);
+
     --radius: 12px;
     --radius-sm: 8px;
     --transition: 0.2s ease;
@@ -53,6 +74,7 @@
   [data-unit="u4"] { --accent:#0f766e; --accent-hover:#115e59; --accent-soft:#f0fdfa; --accent-border:#99f6e4; --header-bg:#134e4a; --header-accent:#14b8a6; }
   [data-unit="u5"] { --accent:#b45309; --accent-hover:#92400e; --accent-soft:#fffbeb; --accent-border:#fde68a; --header-bg:#451a03; --header-accent:#f59e0b; }
   [data-unit="u6"] { --accent:#4338ca; --accent-hover:#3730a3; --accent-soft:#eef2ff; --accent-border:#c7d2fe; --header-bg:#1e1b4b; --header-accent:#6366f1; }
+  [data-unit="ums"] { --accent:#7e22ce; --accent-hover:#6b21a8; --accent-soft:#faf5ff; --accent-border:#e9d5ff; --header-bg:#2e1065; --header-accent:#a855f7; }
 
   /* Dark Mode */
   [data-theme="dark"] {
@@ -69,6 +91,25 @@
     --rag-a: #f59e0b; --rag-a-bg: rgba(245,158,11,0.16); --rag-a-border: rgba(245,158,11,0.45);
     --rag-g: #22c55e; --rag-g-bg: rgba(34,197,94,0.16); --rag-g-border: rgba(34,197,94,0.45);
     --rag-u: #334155;
+
+    --grade-u: #94a3b8;
+    --grade-u-bg: rgba(148, 163, 184, 0.14);
+    --grade-u-border: rgba(148, 163, 184, 0.35);
+    --grade-n: #fb7185;
+    --grade-n-bg: rgba(251, 113, 133, 0.15);
+    --grade-n-border: rgba(251, 113, 133, 0.4);
+    --grade-p: #38bdf8;
+    --grade-p-bg: rgba(56, 189, 248, 0.15);
+    --grade-p-border: rgba(56, 189, 248, 0.4);
+    --grade-m: #c084fc;
+    --grade-m-bg: rgba(192, 132, 252, 0.16);
+    --grade-m-border: rgba(192, 132, 252, 0.42);
+    --grade-d: #34d399;
+    --grade-d-bg: rgba(52, 211, 153, 0.16);
+    --grade-d-border: rgba(52, 211, 153, 0.42);
+    --grade-ds: #fbbf24;
+    --grade-ds-bg: rgba(251, 191, 36, 0.16);
+    --grade-ds-border: rgba(251, 191, 36, 0.45);
   }
   [data-theme="dark"][data-unit="dashboard"] { --accent:#ef4444; --accent-hover:#dc2626; --accent-soft:rgba(239,68,68,0.14); --accent-border:rgba(239,68,68,0.4); --header-bg:#090a0d; --header-accent:#ef4444; }
   [data-theme="dark"][data-unit="u1"] { --accent:#22c55e; --accent-hover:#16a34a; --accent-soft:rgba(34,197,94,0.14); --accent-border:rgba(34,197,94,0.4); --header-bg:#082414; --header-accent:#4ade80; }
@@ -77,12 +118,14 @@
   [data-theme="dark"][data-unit="u4"] { --accent:#2dd4bf; --accent-hover:#14b8a6; --accent-soft:rgba(20,184,166,0.14); --accent-border:rgba(20,184,166,0.4); --header-bg:#062825; --header-accent:#2dd4bf; }
   [data-theme="dark"][data-unit="u5"] { --accent:#fbbf24; --accent-hover:#f59e0b; --accent-soft:rgba(245,158,11,0.14); --accent-border:rgba(245,158,11,0.4); --header-bg:#291304; --header-accent:#fbbf24; }
   [data-theme="dark"][data-unit="u6"] { --accent:#818cf8; --accent-hover:#6366f1; --accent-soft:rgba(99,102,241,0.14); --accent-border:rgba(99,102,241,0.4); --header-bg:#131136; --header-accent:#818cf8; }
+  [data-theme="dark"][data-unit="ums"] { --accent:#c084fc; --accent-hover:#a855f7; --accent-soft:rgba(168,85,247,0.16); --accent-border:rgba(168,85,247,0.42); --header-bg:#1d0a3b; --header-accent:#c084fc; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; transition: background var(--transition), color var(--transition); }
   button, input, textarea, select { font-family: inherit; color: inherit; }
   button { cursor: pointer; }
+  .mono { font-family: var(--font-mono); }
 
   /* Header */
   .app-header { background: var(--header-bg); color: var(--header-text); border-bottom: 3px solid var(--header-accent); position: sticky; top: 0; z-index: 60; box-shadow: 0 3px 14px rgba(0,0,0,0.22); }
@@ -270,7 +313,7 @@
     pointer-events: none;
   }
 
-  /* Gentle Visual Animations (~1.8s - 3.2s continuous loops) */
+  /* Gentle Visual Animations */
   @keyframes bioBranchSway {
     0%, 100% { transform: rotate(-1.35deg); }
     50% { transform: rotate(1.55deg); }
@@ -387,8 +430,8 @@
 
   /* Filter Toolbar & Chips */
   .toolbar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
-  .text-input { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.42rem 0.7rem; font-size: 0.83rem; color: var(--text); outline: none; }
-  .text-input:focus { border-color: var(--accent); }
+  .text-input, .select-input { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.42rem 0.7rem; font-size: 0.83rem; color: var(--text); outline: none; }
+  .text-input:focus, .select-input:focus { border-color: var(--accent); }
   .chips-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 0.74rem; font-weight: 700; padding: 0.28rem 0.6rem; border-radius: 999px; }
   .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -430,6 +473,389 @@
   .note-box.open { display: block; }
   .note-box textarea { width: 100%; min-height: 56px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); padding: 0.45rem 0.6rem; font-size: 0.81rem; resize: vertical; }
 
+  /* ============================================================================
+     GRADE, UMS & 2027 EXAM COUNTDOWN TAB STYLES (LIGHT & DARK THEME COMPATIBLE)
+     ============================================================================ */
+  .ums-hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 960px) {
+    .ums-hero-grid { grid-template-columns: 1fr; }
+  }
+  .ums-summary-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.55rem;
+    margin-bottom: 0;
+  }
+  .ums-card-kicker {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .ums-big-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .ums-big-stat .val {
+    font-size: 2.35rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .ums-big-stat .max {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .ums-progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .ums-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0284c7, #7c3aed, #16a34a);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .grade-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .grade-badge-xl {
+    font-size: 2.1rem;
+    font-weight: 800;
+    padding: 0.25rem 0.9rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    min-width: 74px;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .grade-meta strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .grade-meta span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Grade color helpers (theme-aware) */
+  .c-U  { color: var(--grade-u) !important; background: var(--grade-u-bg) !important; border-color: var(--grade-u-border) !important; }
+  .c-N  { color: var(--grade-n) !important; background: var(--grade-n-bg) !important; border-color: var(--grade-n-border) !important; }
+  .c-P  { color: var(--grade-p) !important; background: var(--grade-p-bg) !important; border-color: var(--grade-p-border) !important; }
+  .c-M  { color: var(--grade-m) !important; background: var(--grade-m-bg) !important; border-color: var(--grade-m-border) !important; }
+  .c-D  { color: var(--grade-d) !important; background: var(--grade-d-bg) !important; border-color: var(--grade-d-border) !important; }
+  .c-DS { color: var(--grade-ds) !important; background: var(--grade-ds-bg) !important; border-color: var(--grade-ds-border) !important; }
+
+  .t-U  { color: var(--grade-u) !important; }
+  .t-N  { color: var(--grade-n) !important; }
+  .t-P  { color: var(--grade-p) !important; }
+  .t-M  { color: var(--grade-m) !important; }
+  .t-D  { color: var(--grade-d) !important; }
+  .t-DS { color: var(--grade-ds) !important; }
+
+  /* Live Clock & Series Tabs */
+  .live-clock-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rag-g);
+    box-shadow: 0 0 8px var(--rag-g);
+    animation: pulseLive 1.8s infinite;
+  }
+  @keyframes pulseLive {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+  @media (max-width: 1024px) {
+    .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .countdown-grid { grid-template-columns: 1fr; }
+  }
+
+  .exam-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .exam-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .exam-card.is-next {
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 6px 20px -8px rgba(126, 34, 206, 0.25);
+  }
+  .exam-card.is-past {
+    opacity: 0.72;
+  }
+  .exam-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .exam-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    align-items: center;
+  }
+  .series-badge, .status-badge {
+    font-size: 0.67rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .series-jan { background: var(--grade-p-bg); color: var(--grade-p); border-color: var(--grade-p-border); }
+  .series-may { background: var(--grade-m-bg); color: var(--grade-m); border-color: var(--grade-m-border); }
+  .status-next { background: var(--rag-g-bg); color: var(--rag-g); border-color: var(--rag-g-border); }
+  .status-upcoming { background: var(--rag-a-bg); color: var(--rag-a); border-color: var(--rag-a-border); }
+  .status-live { background: var(--rag-r-bg); color: var(--rag-r); border-color: var(--rag-r-border); }
+  .status-done { background: var(--surface); color: var(--text-muted); }
+
+  .exam-unit-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-top: 0.4rem;
+    line-height: 1.3;
+  }
+  .exam-datetime-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+  .countdown-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.35rem;
+  }
+  .cd-cell { text-align: center; }
+  .cd-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .exam-card.is-next .cd-num {
+    color: var(--accent);
+  }
+  .cd-lbl {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-top: 0.12rem;
+  }
+  .exam-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.45rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .exam-edit-drawer {
+    display: none;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+  }
+  .exam-edit-drawer.open { display: block; }
+  .exam-edit-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .exam-edit-row input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.32rem 0.45rem;
+    font-size: 0.76rem;
+    font-family: var(--font-mono);
+  }
+
+  /* UMS Unit Calculator Cards */
+  .ums-units-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 820px) {
+    .ums-units-grid { grid-template-columns: 1fr; }
+  }
+  .ums-unit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .ums-unit-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .ums-unit-card.highlight-pulse {
+    animation: stmtPulse 1.6s ease-out 2;
+    border-color: var(--accent);
+  }
+  .ums-unit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+  .unit-grade-chip {
+    font-size: 1.08rem;
+    font-weight: 800;
+    padding: 0.28rem 0.72rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    min-width: 50px;
+    text-align: center;
+  }
+  .ums-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface-2);
+    padding: 0.75rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .ums-raw-input {
+    width: 74px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 0.38rem 0.45rem;
+    border-radius: 7px;
+    text-align: center;
+    outline: none;
+  }
+  .ums-raw-input:focus {
+    border-color: var(--accent);
+  }
+  .ums-slider {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .nea-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.42rem;
+    width: 100%;
+  }
+  .nea-btn {
+    justify-content: center;
+    padding: 0.46rem 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: all 0.16s ease;
+  }
+  .nea-btn:hover { background: var(--surface-hover); }
+  .nea-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .ums-unit-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .ref-table-wrap { overflow-x: auto; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 0.35rem; }
+  .ref-table th, .ref-table td { text-align: left; padding: 0.52rem 0.62rem; border-bottom: 1px solid var(--border); }
+  .ref-table th { color: var(--text-muted); font-weight: 800; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-2); }
+  .ref-table tr.active-row { background: var(--accent-soft); }
+
   /* Utility Bar */
   .utility-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1rem; box-shadow: var(--shadow); }
   .student-profile-inputs { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
@@ -445,14 +871,14 @@
   .eq-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
   .eq-table th, .eq-table td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; }
   .eq-table th { background: var(--surface-2); font-weight: 800; }
-  .eq-sym { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: var(--accent); }
+  .eq-sym { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
   .empty-state { text-align: center; padding: 1.6rem 1rem; color: var(--text-muted); font-size: 0.85rem; }
   .toast { position: fixed; bottom: 1.2rem; right: 1.2rem; background: #111827; color: #fff; padding: 0.68rem 1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; box-shadow: var(--shadow-lg); z-index: 200; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.22s ease; }
   .toast.show { opacity: 1; transform: translateY(0); }
 
   @media print {
-    .app-header, .nav-bar, .utility-bar, .toolbar, .stmt-controls, .revise-links-bar, .no-print { display: none !important; }
-    .accordion { break-inside: avoid; box-shadow: none; }
+    .app-header, .nav-bar, .utility-bar, .toolbar, .stmt-controls, .revise-links-bar, .no-print, input[type="range"] { display: none !important; }
+    .accordion, .ums-unit-card, .exam-card { break-inside: avoid; box-shadow: none; }
     .acc-body { display: block !important; }
     body { background: #fff; color: #000; }
   }
@@ -498,8 +924,9 @@
       <button class="sub-tab" data-tab="u4" onclick="setUnit('u4')"><span class="sub-dot" style="background:#0f766e"></span> Unit 4: Practical</button>
       <button class="sub-tab" id="tab-u5" data-tab="u5" onclick="setUnit('u5')"><span class="sub-dot" style="background:#b45309"></span> Unit 5: Investigation</button>
       <button class="sub-tab" id="tab-u6" data-tab="u6" onclick="setUnit('u6')"><span class="sub-dot" style="background:#4338ca"></span> Unit 6: Contemporary</button>
+      <button class="sub-tab" data-tab="ums" onclick="setUnit('ums')"><span class="sub-dot" style="background:#7e22ce"></span> Grade &amp; UMS / 2027 Exams</button>
     </div>
-    <div class="paper-pills" role="group" aria-label="Assessment mode filter">
+    <div class="paper-pills" id="paper-pills-wrap" role="group" aria-label="Assessment mode filter">
       <button class="paper-pill active" data-mode="all" onclick="setAssessFilter('all')">All (360 GLH)</button>
       <button class="paper-pill" data-mode="external" onclick="setAssessFilter('external')">External Exams (U1–3)</button>
       <button class="paper-pill" data-mode="internal" onclick="setAssessFilter('internal')">Internal NEA (U4–6)</button>
@@ -531,7 +958,7 @@
     </div>
     <div class="utility-hint">
       <span><strong>Qualification:</strong> Pearson Level 3 AAQ BTEC National in Applied Science (Extended Certificate, 610/3965/2) &bull; 4 Mandatory + 1 Optional Unit.</span>
-      <span><strong>Auto-Saved Locally:</strong> Export a <em>.json backup</em> regularly to Google Drive or OneDrive.</span>
+      <span><strong>Auto-Saved Locally:</strong> Includes RAG ratings, UMS marks, target grade &amp; 2027 exam times. Export a <em>.json backup</em> regularly.</span>
     </div>
   </section>
 </main>
@@ -579,7 +1006,7 @@
       <button class="btn btn-sm" onclick="closeModal('share-modal')">&times; Close</button>
     </div>
     <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.7rem;">
-      Copy this compact code to paste into Google Classroom, Teams, or your teacher's progress form, or paste a previous code below to restore your ratings on another device.
+      Copy this compact code to paste into Google Classroom, Teams, or your teacher's progress form, or paste a previous code below to restore your ratings and UMS marks on another device.
     </p>
     <textarea id="share-code-box" class="text-input" style="width:100%;height:96px;font-family:monospace;font-size:0.76rem;margin-bottom:0.65rem;" readonly></textarea>
     <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;">
@@ -588,7 +1015,7 @@
     <hr style="border:none;border-top:1px solid var(--border);margin-bottom:0.85rem;">
     <p style="font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">Restore from a Progress Code:</p>
     <textarea id="restore-code-box" class="text-input" style="width:100%;height:70px;font-family:monospace;font-size:0.76rem;margin-bottom:0.5rem;" placeholder="Paste SRBTEC1:... code here"></textarea>
-    <button class="btn btn-sm" onclick="restoreFromShareCode()">Restore Ratings</button>
+    <button class="btn btn-sm" onclick="restoreFromShareCode()">Restore Ratings &amp; Marks</button>
   </div>
 </div>
 
@@ -596,21 +1023,112 @@
 
 <script>
 /* ============================================================================
-   UNIT METADATA & EXAM TIMETABLE (PEARSON AAQ BTEC APPLIED SCIENCE 610/3965/2)
+   UNIT METADATA, UMS BOUNDARIES & OFFICIAL 2027 EXAM TIMETABLE
    ============================================================================ */
 const UNITS_META = {
-  u1: { id:"u1", code:"Unit 1", title:"Principles and Applications of Biology", glh:60, type:"Mandatory", assess:"external", color:"#16a34a", examDetail:"External Exam • 50 Marks • Jan & May/Jun" },
-  u2: { id:"u2", code:"Unit 2", title:"Principles and Applications of Chemistry", glh:60, type:"Mandatory", assess:"external", color:"#be123c", examDetail:"External Exam • 50 Marks • Jan & May/Jun" },
-  u3: { id:"u3", code:"Unit 3", title:"Principles and Applications of Physics", glh:60, type:"Mandatory", assess:"external", color:"#1d4ed8", examDetail:"External Exam • 50 Marks • Jan & May/Jun" },
-  u4: { id:"u4", code:"Unit 4", title:"Practical Scientific Procedures and Techniques", glh:90, type:"Mandatory", assess:"internal", color:"#0f766e", examDetail:"Internal NEA • Synoptic • U / P / M / D" },
-  u5: { id:"u5", code:"Unit 5", title:"Science Investigation Skills", glh:90, type:"Optional", assess:"internal", color:"#b45309", examDetail:"Internal NEA • Optional Route • U / P / M / D" },
-  u6: { id:"u6", code:"Unit 6", title:"Contemporary Issues in Science", glh:90, type:"Optional", assess:"internal", color:"#4338ca", examDetail:"Internal NEA • Optional Route • U / P / M / D" }
+  u1: { id:"u1", code:"Unit 1", examCode:"60316T", title:"Principles and Applications of Biology", glh:60, type:"Mandatory", assess:"external", maxRaw:50, maxUms:60, color:"#16a34a", examDetail:"External Exam • 50 Marks (60 UMS) • Jan & May/Jun", umsDesc:"Written external exam (1 hr) • Cells, tissues, biological molecules & physiology" },
+  u2: { id:"u2", code:"Unit 2", examCode:"60317T", title:"Principles and Applications of Chemistry", glh:60, type:"Mandatory", assess:"external", maxRaw:50, maxUms:60, color:"#be123c", examDetail:"External Exam • 50 Marks (60 UMS) • Jan & May/Jun", umsDesc:"Written external exam (1 hr) • Atomic structure, bonding, periodicity & physical chemistry" },
+  u3: { id:"u3", code:"Unit 3", examCode:"60318T", title:"Principles and Applications of Physics", glh:60, type:"Mandatory", assess:"external", maxRaw:50, maxUms:60, color:"#1d4ed8", examDetail:"External Exam • 50 Marks (60 UMS) • Jan & May/Jun", umsDesc:"Written external exam (1 hr) • Waves, motion, electricity & energy" },
+  u4: { id:"u4", code:"Unit 4", examCode:"Internal NEA", title:"Practical Scientific Procedures and Techniques", glh:90, type:"Mandatory", assess:"internal", maxUms:90, color:"#0f766e", examDetail:"Internal NEA • Synoptic • U / P / M / D (90 UMS)", umsDesc:"Internally assessed coursework • Titration, colorimetry, calorimetry & chromatography" },
+  u5: { id:"u5", code:"Unit 5", examCode:"Internal NEA", title:"Science Investigation Skills", glh:90, type:"Optional", assess:"internal", maxUms:90, color:"#b45309", examDetail:"Internal NEA • Optional Route • U / P / M / D (90 UMS)", umsDesc:"Internally assessed coursework • Planning, data collection, analysis & evaluation" },
+  u6: { id:"u6", code:"Unit 6", examCode:"Internal NEA", title:"Contemporary Issues in Science", glh:90, type:"Optional", assess:"internal", maxUms:90, color:"#4338ca", examDetail:"Internal NEA • Optional Route • U / P / M / D (90 UMS)", umsDesc:"Internally assessed coursework • Contemporary scientific developments, organisations & reporting" }
 };
 
-const UPCOMING_ASSESSMENTS = [
-  { unit:"u1", label:"Unit 1: Principles & Applications of Biology (External Exam — 50 marks)", window:"May/June 2026 & Jan/May-June 2027", iso:"2027-05-14T09:00:00" },
-  { unit:"u2", label:"Unit 2: Principles & Applications of Chemistry (External Exam — 50 marks)", window:"May/June 2026 & Jan/May-June 2027", iso:"2027-05-20T09:00:00" },
-  { unit:"u3", label:"Unit 3: Principles & Applications of Physics (External Exam — 50 marks)", window:"May/June 2026 & Jan/May-June 2027", iso:"2027-05-26T09:00:00" }
+const NEA_UMS_MAP = { U: 0, P: 27, M: 54, D: 81 };
+
+const OVERALL_THRESHOLDS = [
+  { grade: "D*", label: "Distinction*", min: 315, ucas: 56, cls: "c-DS", tCls: "t-DS" },
+  { grade: "D",  label: "Distinction",  min: 252, ucas: 48, cls: "c-D",  tCls: "t-D"  },
+  { grade: "M",  label: "Merit",        min: 180, ucas: 32, cls: "c-M",  tCls: "t-M"  },
+  { grade: "P",  label: "Pass",         min: 108, ucas: 16, cls: "c-P",  tCls: "t-P"  },
+  { grade: "U",  label: "Unclassified", min: 0,   ucas: 0,  cls: "c-U",  tCls: "t-U"  }
+];
+
+const DEFAULT_EXAMS_2027 = [
+  {
+    id: "jan-u2",
+    series: "jan2027",
+    seriesLabel: "Jan 2027",
+    unitId: "u2",
+    unitLabel: "Unit 2",
+    code: "60317T",
+    title: "Principles and Applications of Chemistry",
+    date: "2027-01-05",
+    time: "09:00",
+    tz: "+00:00",
+    session: "Morning (AM)",
+    durationMins: 60
+  },
+  {
+    id: "jan-u3",
+    series: "jan2027",
+    seriesLabel: "Jan 2027",
+    unitId: "u3",
+    unitLabel: "Unit 3",
+    code: "60318T",
+    title: "Principles and Applications of Physics",
+    date: "2027-01-06",
+    time: "13:30",
+    tz: "+00:00",
+    session: "Afternoon (PM)",
+    durationMins: 60
+  },
+  {
+    id: "jan-u1",
+    series: "jan2027",
+    seriesLabel: "Jan 2027",
+    unitId: "u1",
+    unitLabel: "Unit 1",
+    code: "60316T",
+    title: "Principles and Applications of Biology",
+    date: "2027-01-07",
+    time: "13:30",
+    tz: "+00:00",
+    session: "Afternoon (PM)",
+    durationMins: 60
+  },
+  {
+    id: "may-u2",
+    series: "may2027",
+    seriesLabel: "May/June 2027",
+    unitId: "u2",
+    unitLabel: "Unit 2",
+    code: "60317T",
+    title: "Principles and Applications of Chemistry",
+    date: "2027-05-18",
+    time: "09:00",
+    tz: "+01:00",
+    session: "Morning (AM)",
+    durationMins: 60
+  },
+  {
+    id: "may-u1",
+    series: "may2027",
+    seriesLabel: "May/June 2027",
+    unitId: "u1",
+    unitLabel: "Unit 1",
+    code: "60316T",
+    title: "Principles and Applications of Biology",
+    date: "2027-05-18",
+    time: "13:30",
+    tz: "+01:00",
+    session: "Afternoon (PM)",
+    durationMins: 60
+  },
+  {
+    id: "may-u3",
+    series: "may2027",
+    seriesLabel: "May/June 2027",
+    unitId: "u3",
+    unitLabel: "Unit 3",
+    code: "60318T",
+    title: "Principles and Applications of Physics",
+    date: "2027-05-20",
+    time: "13:30",
+    tz: "+01:00",
+    session: "Afternoon (PM)",
+    durationMins: 60
+  }
 ];
 
 const UNIT3_FORMULAE = [
@@ -932,16 +1450,18 @@ const FALLBACK_LOGO_SVG = `
 </svg>`;
 
 /* ============================================================================
-   STATE & PERSISTENCE
+   STATE & PERSISTENCE (COMBINED RAG + UMS + 2027 EXAM TIMETABLE)
    ============================================================================ */
 const STORAGE_KEY = "st_romeros_btec_applied_science_v1";
+const LEGACY_UMS_KEY = "btec_aaq_applied_science_tracker_v2";
+const LEGACY_EXAM_KEY = "btec_aaq_applied_science_exams_2027_v1";
 const REFRESH_DAYS = 21;
 
 let state = {
   theme: "light",
   yearGroup: "Y12",
   optionalUnit: "u5",   // "u5" | "u6"
-  unit: "dashboard",    // "dashboard" | "u1".."u6"
+  unit: "dashboard",    // "dashboard" | "u1".."u6" | "ums"
   assessFilter: "all",  // "all" | "external" | "internal"
   search: "",
   chip: "all",          // "all"|"R"|"A"|"G"|"U"|"refresh"|"P"|"M"|"D"|"notes"
@@ -952,8 +1472,14 @@ let state = {
   notes: {},
   openSections: {},
   openNotes: {},
-  showUnitVisual: true
+  showUnitVisual: true,
+  /* UMS, Grade & 2027 Exam Countdown state */
+  umsMarks: { u1: null, u2: null, u3: null, u4: null, u5: null, u6: null, targetUms: 252 },
+  examOverrides: {},
+  examSeriesFilter: "all"
 };
+
+let lastExamStatusSignature = "";
 
 function migrateLegacyKeys(obj) {
   if (!obj || typeof obj !== "object") return {};
@@ -970,9 +1496,32 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      state = { ...state, ...parsed };
+      state = {
+        ...state,
+        ...parsed,
+        umsMarks: { ...state.umsMarks, ...(parsed.umsMarks || {}) },
+        examOverrides: { ...(parsed.examOverrides || {}) }
+      };
       state.ratings = migrateLegacyKeys(state.ratings);
       state.notes = migrateLegacyKeys(state.notes);
+    }
+  } catch (e) {}
+
+  /* Also import any standalone v2 UMS/Exam data if present and main umsMarks are still empty */
+  try {
+    const standaloneUms = JSON.parse(localStorage.getItem(LEGACY_UMS_KEY));
+    if (standaloneUms && typeof standaloneUms === "object") {
+      const hasAnyMainUms = ["u1","u2","u3","u4","u5","u6"].some(k => state.umsMarks[k] !== null && state.umsMarks[k] !== "");
+      if (!hasAnyMainUms) {
+        ["u1","u2","u3","u4","u5"].forEach(k => {
+          if (standaloneUms[k] !== undefined && standaloneUms[k] !== null) state.umsMarks[k] = standaloneUms[k];
+        });
+        if (standaloneUms.targetUms) state.umsMarks.targetUms = standaloneUms.targetUms;
+      }
+    }
+    const standaloneExams = JSON.parse(localStorage.getItem(LEGACY_EXAM_KEY));
+    if (standaloneExams && typeof standaloneExams === "object" && Object.keys(state.examOverrides).length === 0) {
+      state.examOverrides = standaloneExams;
     }
   } catch (e) {}
 }
@@ -988,7 +1537,10 @@ function saveState() {
       redsConquered: state.redsConquered,
       ratings: state.ratings,
       notes: state.notes,
-      showUnitVisual: state.showUnitVisual
+      showUnitVisual: state.showUnitVisual,
+      umsMarks: state.umsMarks,
+      examOverrides: state.examOverrides,
+      examSeriesFilter: state.examSeriesFilter
     }));
   } catch (e) {}
 }
@@ -1007,7 +1559,7 @@ function getEligibleStatements(unitFilter = null, assessFilter = null) {
   const excludedOpt = state.optionalUnit === "u5" ? "u6" : "u5";
   return STATEMENTS.filter(st => {
     if (st.unit === excludedOpt) return false;
-    if (unitFilter && unitFilter !== "dashboard" && st.unit !== unitFilter) return false;
+    if (unitFilter && unitFilter !== "dashboard" && unitFilter !== "ums" && st.unit !== unitFilter) return false;
     if (assessFilter && assessFilter !== "all" && st.assess !== assessFilter) return false;
     return true;
   });
@@ -1042,10 +1594,128 @@ function getRevisionLinks(unit, secName) {
 }
 
 /* ============================================================================
-   INTERACTIVE VISUAL PROGRESS ENGINE (UPDATED FOR INDIVIDUAL STATEMENTS)
-   1) Unit 1: Biology Mastery Tree (39 leaves across 7 swaying branches & sub-twigs)
-   2) Unit 2: Chemistry Mastery Periodic Table (35 element tiles in 13-col layout)
-   3) Unit 3: Physics National Grid Circuit (18 circuit nodes across 6 live PCB rails)
+   UMS, GRADE & 2027 EXAM COUNTDOWN LOGIC
+   ============================================================================ */
+function getActiveUmsUnits() {
+  return ["u1", "u2", "u3", "u4", state.optionalUnit].map(id => UNITS_META[id]);
+}
+
+function rawToExamUms(raw) {
+  if (raw === null || raw === "" || isNaN(raw)) return 0;
+  const r = Math.max(0, Math.min(50, Math.round(Number(raw))));
+  if (r >= 36) return Math.min(60, 48 + Math.round(((r - 36) / 14) * 12));
+  if (r >= 26) return 36 + Math.round(((r - 26) / 10) * 12);
+  if (r >= 16) return 24 + Math.round(((r - 16) / 10) * 12);
+  if (r >= 11) return 12 + Math.round(((r - 11) / 5) * 12);
+  return Math.round((r / 11) * 12);
+}
+
+function examUmsToGrade(ums, hasInput) {
+  if (!hasInput) return { grade: "—", cls: "c-U", tCls: "t-U" };
+  if (ums >= 48) return { grade: "D", cls: "c-D", tCls: "t-D" };
+  if (ums >= 36) return { grade: "M", cls: "c-M", tCls: "t-M" };
+  if (ums >= 24) return { grade: "P", cls: "c-P", tCls: "t-P" };
+  if (ums >= 12) return { grade: "N", cls: "c-N", tCls: "t-N" };
+  return { grade: "U", cls: "c-U", tCls: "t-U" };
+}
+
+function getUmsUnitResult(unit) {
+  const val = state.umsMarks[unit.id];
+  if (unit.assess === "external") {
+    const hasInput = val !== null && val !== "" && !isNaN(val);
+    const ums = hasInput ? rawToExamUms(val) : 0;
+    const g = examUmsToGrade(ums, hasInput);
+    return { hasInput, raw: hasInput ? Number(val) : null, ums, grade: g.grade, cls: g.cls, tCls: g.tCls };
+  } else {
+    const hasInput = Boolean(val && Object.prototype.hasOwnProperty.call(NEA_UMS_MAP, val));
+    const ums = hasInput ? NEA_UMS_MAP[val] : 0;
+    const clsMap = { U: "c-U", P: "c-P", M: "c-M", D: "c-D" };
+    const tMap = { U: "t-U", P: "t-P", M: "t-M", D: "t-D" };
+    return {
+      hasInput,
+      raw: null,
+      ums,
+      grade: hasInput ? val : "—",
+      cls: hasInput ? clsMap[val] : "c-U",
+      tCls: hasInput ? tMap[val] : "t-U"
+    };
+  }
+}
+
+function computeOverallUmsSummary() {
+  const activeUnits = getActiveUmsUnits();
+  let totalUms = 0;
+  let enteredCount = 0;
+  activeUnits.forEach(u => {
+    const res = getUmsUnitResult(u);
+    totalUms += res.ums;
+    if (res.hasInput) enteredCount++;
+  });
+  const band = OVERALL_THRESHOLDS.find(t => totalUms >= t.min) || OVERALL_THRESHOLDS[4];
+  return { totalUms, enteredCount, band, activeUnits };
+}
+
+function getUkOffsetForDate(isoDate) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const lastSunMarch = 31 - new Date(Date.UTC(y, 2, 31)).getUTCDay();
+  const lastSunOct = 31 - new Date(Date.UTC(y, 9, 31)).getUTCDay();
+  const bstStart = Date.UTC(y, 2, lastSunMarch, 1, 0, 0);
+  const bstEnd = Date.UTC(y, 9, lastSunOct, 1, 0, 0);
+  const noonUtc = Date.UTC(y, m - 1, d, 12, 0, 0);
+  return (noonUtc >= bstStart && noonUtc < bstEnd) ? "+01:00" : "+00:00";
+}
+
+function getEffectiveExams() {
+  return DEFAULT_EXAMS_2027.map(ex => {
+    const ov = (state.examOverrides && state.examOverrides[ex.id]) || {};
+    const date = ov.date || ex.date;
+    const time = ov.time || ex.time;
+    const tz = getUkOffsetForDate(date);
+    const startMs = Date.parse(`${date}T${time}:00${tz}`);
+    const endMs = startMs + ex.durationMins * 60 * 1000;
+    const hour = Number(time.split(":")[0]);
+    const session = hour < 12 ? "Morning (AM)" : "Afternoon (PM)";
+    return {
+      ...ex,
+      date,
+      time,
+      tz,
+      session,
+      startMs,
+      endMs,
+      isCustomized: Boolean(ov.date || ov.time)
+    };
+  }).sort((a, b) => a.startMs - b.startMs);
+}
+
+function formatExamDisplayDate(isoDate) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+}
+
+function pad2(n) {
+  return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+}
+
+function computeExamStatusSignature(exams, now) {
+  const nextUpcoming = exams.find(e => e.endMs > now);
+  return exams.map(ex => {
+    if (now >= ex.startMs && now <= ex.endMs) return `${ex.id}:live`;
+    if (nextUpcoming && nextUpcoming.id === ex.id) return `${ex.id}:next`;
+    if (now > ex.endMs) return `${ex.id}:past`;
+    return `${ex.id}:upcoming`;
+  }).join("|");
+}
+
+/* ============================================================================
+   INTERACTIVE VISUAL PROGRESS ENGINE (UNITS 1, 2 & 3)
    ============================================================================ */
 function getNodeColors(stmtId) {
   const rec = state.ratings[stmtId];
@@ -1096,7 +1766,6 @@ function quadBez(p0, p1, p2, t) {
   return { x, y, angle };
 }
 
-/* 1. UNIT 1: BIOLOGY MASTERY TREE SVG (39 Leaves Across 7 Swaying Branches & Sub-Twigs) */
 function buildBiologyTreeSVG(interactiveNodes = true) {
   const isDark = state.theme === "dark";
   const bark = isDark ? "#8d6e53" : "#78553a";
@@ -1223,7 +1892,6 @@ function buildBiologyTreeSVG(interactiveNodes = true) {
     </svg>`;
 }
 
-/* 2. UNIT 2: CHEMISTRY MASTERY PERIODIC TABLE SVG (35 Individual Tiles Across 13-Col Silhouette) */
 function buildChemistryPeriodicTableSVG(interactiveNodes = true) {
   const isDark = state.theme === "dark";
   const glowFill = isDark ? "rgba(255, 255, 255, 0.42)" : "rgba(255, 255, 255, 0.78)";
@@ -1233,10 +1901,6 @@ function buildChemistryPeriodicTableSVG(interactiveNodes = true) {
   const groups = getUnitTopicGroups("u2");
   const groupMap = new Map(groups.map(g => [g.code, g]));
 
-  // 13-column Periodic Table silhouette accommodating all 35 individual Chemistry statements:
-  // s-block A1 (2 cols x 3 rows = 5 tiles), d-block B1 (3 cols x 2 rows = 6 tiles),
-  // d-block C1 (3 cols x 3 rows = 7 tiles), d-block D1 (3 cols x 3 rows = 9 tiles),
-  // p-block E1 (2 cols x 4 rows = 8 tiles) -> Total = 35 tiles with zero clipping!
   const mainBlocks = [
     { code: "A1", col0: 0, w: 2 },
     { code: "B1", col0: 2, w: 3 },
@@ -1297,7 +1961,6 @@ function buildChemistryPeriodicTableSVG(interactiveNodes = true) {
     labelsSVG += `<text class="viz-lbl" style="font-size:9.5px;" x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle">${blk.code}</text>`;
   });
 
-  // Bottom f-block style family key bar
   const familyChips = [
     { code: "A1", name: "Atomic", x: 56 },
     { code: "B1", name: "Bonding", x: 138 },
@@ -1327,7 +1990,6 @@ function buildChemistryPeriodicTableSVG(interactiveNodes = true) {
     </svg>`;
 }
 
-/* 3. UNIT 3: PHYSICS NATIONAL GRID CIRCUIT SVG (18 Circuit Nodes Across 6 Live PCB Rails) */
 function buildPhysicsCircuitSVG(interactiveNodes = true) {
   const isDark = state.theme === "dark";
   const pcbGridStroke = isDark ? "rgba(96, 165, 250, 0.08)" : "rgba(37, 99, 235, 0.07)";
@@ -1479,7 +2141,6 @@ function getVisualMeta(unitId) {
   };
 }
 
-/* Tooltip & Click Interaction Handlers */
 function showVizTooltip(e, stmtId) {
   const st = STATEMENT_MAP.get(stmtId);
   const tip = document.getElementById("viz-tooltip");
@@ -1520,12 +2181,8 @@ function moveVizTooltip(e) {
   const rect = tip.getBoundingClientRect();
   let x = (e.clientX || 0) + pad;
   let y = (e.clientY || 0) + pad;
-  if (x + rect.width > window.innerWidth - 10) {
-    x = Math.max(10, (e.clientX || 0) - rect.width - pad);
-  }
-  if (y + rect.height > window.innerHeight - 10) {
-    y = Math.max(10, (e.clientY || 0) - rect.height - pad);
-  }
+  if (x + rect.width > window.innerWidth - 10) x = Math.max(10, (e.clientX || 0) - rect.width - pad);
+  if (y + rect.height > window.innerHeight - 10) y = Math.max(10, (e.clientY || 0) - rect.height - pad);
   tip.style.left = `${x}px`;
   tip.style.top = `${y}px`;
 }
@@ -1654,6 +2311,11 @@ function applyChrome() {
   document.getElementById("tab-u5").style.display = state.optionalUnit === "u5" ? "inline-flex" : "none";
   document.getElementById("tab-u6").style.display = state.optionalUnit === "u6" ? "inline-flex" : "none";
 
+  const pillsWrap = document.getElementById("paper-pills-wrap");
+  if (pillsWrap) {
+    pillsWrap.style.display = state.unit === "ums" ? "none" : "inline-flex";
+  }
+
   const optLabel = state.optionalUnit === "u5" ? "Unit 5: Science Investigation Skills" : "Unit 6: Contemporary Issues in Science";
   document.getElementById("spec-subtitle").textContent = `${state.yearGroup} • Pearson AAQ BTEC National Extended Certificate (610/3965/2) • ${optLabel}`;
 
@@ -1735,7 +2397,7 @@ function jumpToSection(unit, secName) {
 }
 
 /* ============================================================================
-   RENDERING: DASHBOARD & UNIT VIEWS
+   RENDERING: DASHBOARD
    ============================================================================ */
 function renderRagBarHTML(st, sm = false) {
   return `<div class="rag-bar ${sm ? "sm" : ""}">
@@ -1753,6 +2415,13 @@ function renderDashboard() {
   const activeUnits = ["u1","u2","u3","u4", state.optionalUnit];
   const all = getEligibleStatements(null, state.assessFilter);
   const overall = computeStats(all);
+  const umsSummary = computeOverallUmsSummary();
+
+  // Next 2027 Exam info for dashboard
+  const now = Date.now();
+  const exams = getEffectiveExams();
+  const nextEx = exams.find(e => e.endMs > now);
+  const nextExDays = nextEx ? Math.max(0, Math.ceil((nextEx.startMs - now) / (1000 * 60 * 60 * 24))) : null;
 
   // Priority sections
   const bySec = new Map();
@@ -1772,6 +2441,7 @@ function renderDashboard() {
   const unitCardsHTML = activeUnits.map(uId => {
     const meta = UNITS_META[uId];
     const st = computeStats(getEligibleStatements(uId, "all"));
+    const uRes = getUmsUnitResult(meta);
     return `
       <div class="unit-box" onclick="setUnit('${uId}')">
         <div class="unit-box-top">
@@ -1783,8 +2453,9 @@ function renderDashboard() {
         </div>
         <span class="unit-meta-pill">${meta.examDetail}</span>
         ${renderRagBarHTML(st, true)}
-        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;font-weight:700;">
-          G:${st.g} &bull; A:${st.a} &bull; R:${st.r} &bull; Unrated:${st.u}
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;font-weight:700;">
+          <span>G:${st.g} &bull; A:${st.a} &bull; R:${st.r} &bull; U:${st.u}</span>
+          <span class="${uRes.tCls}">${uRes.hasInput ? `${uRes.grade} (${uRes.ums}/${meta.maxUms} UMS)` : `0/${meta.maxUms} UMS`}</span>
         </div>
       </div>`;
   }).join("");
@@ -1829,13 +2500,16 @@ function renderDashboard() {
         <div class="stat-value">${overall.rated} / ${overall.total}</div>
         <div class="stat-sub">${overall.u} individual statements/criteria unrated across 360 GLH</div>
       </div>
-      <div class="card stat-card">
-        <div class="stat-label">Reds Conquered</div>
-        <div class="stat-value">${state.redsConquered || 0}</div>
-        <div class="stat-sub">Red topics upgraded to Amber or Green</div>
+      <div class="card stat-card clickable" onclick="setUnit('ums')" title="Open Grade, UMS & 2027 Exam Countdown Tracker">
+        <div class="stat-label">Grade &amp; UMS Tracker</div>
+        <div class="stat-value" style="font-size:1.45rem;">
+          <span class="mono">${umsSummary.totalUms}</span><span style="font-size:0.9rem;color:var(--text-muted);">/360</span>
+          <span class="badge ${umsSummary.band.cls}" style="font-size:0.85rem;vertical-align:middle;margin-left:4px;">${umsSummary.band.grade}</span>
+        </div>
+        <div class="stat-sub">${umsSummary.enteredCount}/5 units scored &bull; ${umsSummary.band.ucas} UCAS pts &rarr;</div>
       </div>
       <div class="card stat-card clickable" onclick="generateFocusSprint()">
-        <div class="stat-label">Quick Action</div>
+        <div class="stat-label">Quick Action &bull; Reds Conquered: ${state.redsConquered || 0}</div>
         <div class="stat-value" style="font-size:1.25rem;color:var(--accent);">&#9889; 20-Min Focus Sprint</div>
         <div class="stat-sub">Click to launch 5 targeted Red/Amber items</div>
       </div>
@@ -1860,18 +2534,20 @@ function renderDashboard() {
 
       <div class="card" style="margin-bottom:0;">
         <div class="section-heading">
-          <h2>&#128197; External Exam Windows &amp; Synoptic Links</h2>
+          <h2>&#128197; 2027 External Exam Timetable &amp; Countdowns</h2>
+          <button class="btn btn-primary btn-sm" onclick="setUnit('ums')">Live Clocks &amp; UMS &rarr;</button>
         </div>
         <div class="priority-list">
-          ${UPCOMING_ASSESSMENTS.map(ex => {
-            const meta = UNITS_META[ex.unit];
-            const days = Math.max(0, Math.ceil((new Date(ex.iso) - new Date()) / (1000*60*60*24)));
-            return `<div class="priority-card" style="border-left-color:${meta.color};">
+          ${exams.slice(0, 3).map(ex => {
+            const meta = UNITS_META[ex.unitId];
+            const days = Math.max(0, Math.ceil((ex.startMs - now) / (1000 * 60 * 60 * 24)));
+            const isNext = nextEx && nextEx.id === ex.id;
+            return `<div class="priority-card" style="border-left-color:${meta.color};cursor:pointer;" onclick="setUnit('ums')">
               <div class="priority-top">
-                <div class="priority-title">${escapeHTML(ex.label)}</div>
-                <span class="badge">${days} days</span>
+                <div class="priority-title">${ex.seriesLabel} &bull; ${ex.unitLabel} (${ex.code}): ${escapeHTML(ex.title)}</div>
+                <span class="badge ${isNext ? 'badge-pass' : ''}">${isNext ? 'NEXT • ' : ''}${days} days</span>
               </div>
-              <div class="priority-meta" style="margin-bottom:0;">Available: ${ex.window}</div>
+              <div class="priority-meta" style="margin-bottom:0;">${formatExamDisplayDate(ex.date)} &bull; ${ex.session} (${ex.time}) &bull; 1h 00m</div>
             </div>`;
           }).join("")}
           <div class="priority-card" style="border-left-color:#0f766e;">
@@ -1884,10 +2560,815 @@ function renderDashboard() {
   `;
 }
 
+/* ============================================================================
+   RENDERING: GRADE, UMS & 2027 EXAM COUNTDOWN TAB ("ums")
+   ============================================================================ */
+function renderUmsAndExamsView() {
+  const optMeta = UNITS_META[state.optionalUnit];
+  return `
+    <!-- Top Action Bar -->
+    <div class="card" style="padding:0.85rem 1.05rem;">
+      <div class="section-heading" style="margin-bottom:0;">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:var(--accent);">PEARSON AAQ BTEC NATIONAL EXTENDED CERTIFICATE (610/3965/2) &bull; 360 GLH &bull; 360 UMS</div>
+          <h2>&#127942; Grade, UMS Calculator &amp; 2027 Exam Countdowns</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.42rem;">
+          <button class="btn btn-primary btn-sm" id="btnUmsSample">Load Sample Marks</button>
+          <button class="btn btn-sm" id="btnUmsExportCsv">&#8681; Export UMS &amp; Timetable CSV</button>
+          <button class="btn btn-sm" onclick="window.print()">&#128424; Print / Save PDF</button>
+          <button class="btn btn-danger-outline btn-sm" id="btnUmsReset">Reset Marks</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overall Qualification Summary (3 Cards) -->
+    <section class="ums-hero-grid" aria-label="Qualification UMS Summary">
+      <div class="card ums-summary-card">
+        <div class="ums-card-kicker">
+          <span>Total Qualification UMS</span>
+          <span class="mono" id="pctComplete">0% of max</span>
+        </div>
+        <div class="ums-big-stat">
+          <span class="val mono" id="totalUms">0</span>
+          <span class="max mono">/ 360 UMS</span>
+        </div>
+        <div>
+          <div class="ums-progress-track">
+            <div class="ums-progress-fill" id="umsProgressBar"></div>
+          </div>
+          <p style="font-size:0.76rem;color:var(--text-muted);margin-top:0.45rem;" id="umsSubtext">
+            Enter raw exam marks or NEA grades below to calculate live UMS.
+          </p>
+        </div>
+      </div>
+
+      <div class="card ums-summary-card">
+        <div class="ums-card-kicker">
+          <span>Overall Qualification Grade</span>
+          <span class="mono" id="ucasPoints">0 UCAS pts</span>
+        </div>
+        <div class="grade-pill-row">
+          <div class="grade-badge-xl c-U" id="overallGradeBadge">U</div>
+          <div class="grade-meta">
+            <strong id="overallGradeLabel">Unclassified</strong>
+            <span id="nextGradeHint">108 UMS required for Pass (P)</span>
+          </div>
+        </div>
+        <p style="font-size:0.76rem;color:var(--text-muted);">
+          External exams = 180 UMS (50%) &bull; Internal NEA (U4 + ${state.optionalUnit.toUpperCase()}) = 180 UMS (50%)
+        </p>
+      </div>
+
+      <div class="card ums-summary-card">
+        <div class="ums-card-kicker">
+          <span>Target Grade Planner</span>
+          <span class="mono" id="targetGapBadge">—</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <label for="targetSelect" style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">Goal:</label>
+          <select id="targetSelect" class="select-input" style="flex:1;font-weight:700;">
+            <option value="108">Pass (P) — 108 UMS</option>
+            <option value="180">Merit (M) — 180 UMS</option>
+            <option value="252" selected>Distinction (D) — 252 UMS</option>
+            <option value="315">Distinction* (D*) — 315 UMS</option>
+          </select>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);" id="targetAdvice">
+          Select a target grade to see how many UMS points remain.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2027 External Exam Timetable & Live Countdowns -->
+    <section class="card" aria-label="2027 Exam Timetable and Countdown Clocks">
+      <div class="section-heading">
+        <div>
+          <h2>&#9201; 2027 External Exam Timetable &amp; Live Countdowns</h2>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.15rem;">
+            Official Pearson BTEC National Applied Science (AAQ) Winter &amp; Summer 2027 written exam schedule
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+          <div class="live-clock-pill mono">
+            <span class="pulse-dot"></span>
+            <span id="liveNowClock">Loading clock...</span>
+          </div>
+          <button class="btn btn-sm" id="btnResetExamDates" title="Restore official Pearson exam dates and UK session start times">Reset Official Dates</button>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:0.85rem;">
+        <div class="chips-row" role="tablist">
+          <button class="chip ${state.examSeriesFilter === 'all' ? 'active' : ''}" data-series="all">All 2027 Exams (6)</button>
+          <button class="chip ${state.examSeriesFilter === 'jan2027' ? 'active' : ''}" data-series="jan2027">January 2027 Series (3)</button>
+          <button class="chip ${state.examSeriesFilter === 'may2027' ? 'active' : ''}" data-series="may2027">May / June 2027 Series (3)</button>
+        </div>
+        <span style="font-size:0.78rem;color:var(--text-muted);" id="nextExamSummary">Calculating next sitting...</span>
+      </div>
+
+      <div class="countdown-grid" id="countdownGrid"></div>
+
+      <div style="margin-top:1.1rem;padding-top:0.85rem;border-top:1px solid var(--border);">
+        <div class="ums-card-kicker" style="margin-bottom:0.35rem;">
+          <span>Complete 2027 Assessment Schedule Reference</span>
+          <span>Click any row to highlight unit calculator</span>
+        </div>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Series</th>
+                <th>Unit &amp; Code</th>
+                <th>Assessment</th>
+                <th>Date</th>
+                <th>Session &amp; Start</th>
+                <th>Duration</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="timetableTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:0.65rem;font-size:0.75rem;color:var(--text-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.45rem;">
+          <span><strong>Units 4 &amp; ${state.optionalUnit === 'u5' ? '5' : '6'} (Internal NEA):</strong> Internally assessed assignments moderated by Pearson in Summer 2027 (check your teacher's internal hand-in dates).</span>
+          <span>Standard UK start times shown (09:00 AM / 13:30 PM); click <em>Edit Time</em> on any card if your centre uses local bell times.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- What-If Quick Simulator -->
+    <div class="card" style="padding:0.85rem 1.05rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.7rem;">
+      <span style="font-size:0.83rem;color:var(--text-muted);"><strong>What-If Simulator:</strong> Test grade scenarios across all 5 active units</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <button class="btn btn-sm" id="simPass">Simulate All Pass (P)</button>
+        <button class="btn btn-sm" id="simMerit">Simulate All Merit (M)</button>
+        <button class="btn btn-sm" id="simDist">Simulate All Distinction (D)</button>
+        <button class="btn btn-primary btn-sm" id="simFillTarget">Fill Unentered Units to Hit Goal</button>
+      </div>
+    </div>
+
+    <!-- Unit-by-Unit Marks & UMS Breakdown -->
+    <div class="section-heading" style="margin-top:1.15rem;">
+      <h2>&#128202; Unit-by-Unit Marks &amp; UMS Breakdown</h2>
+      <span style="font-size:0.78rem;color:var(--text-muted);">External papers marked out of 50 (60 UMS each) &bull; Internal NEA units graded U–D (90 UMS each)</span>
+    </div>
+
+    <section class="ums-units-grid" id="umsUnitsGrid"></section>
+
+    <!-- Pearson AAQ Grade Boundaries & UMS Conversion Reference -->
+    <div class="section-heading" style="margin-top:1.15rem;">
+      <h2>&#128218; Pearson AAQ Grade Boundaries &amp; UMS Conversion Reference</h2>
+      <span style="font-size:0.78rem;color:var(--text-muted);">Official 2025/2026 specification thresholds</span>
+    </div>
+
+    <section class="dash-grid">
+      <div class="card" style="margin-bottom:0;">
+        <div class="ums-card-kicker">
+          <span>External Units 1, 2 &amp; 3 (Raw Marks &rarr; UMS)</span>
+          <span class="mono">Max 50 raw = 60 UMS</span>
+        </div>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Unit Grade</th>
+                <th>Raw Mark (/50)</th>
+                <th>UMS (/60)</th>
+                <th>Equivalent %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong class="t-D">Distinction (D)</strong></td><td class="mono">36 – 50</td><td class="mono">48 – 60</td><td class="mono">72% – 100%</td></tr>
+              <tr><td><strong class="t-M">Merit (M)</strong></td><td class="mono">26 – 35</td><td class="mono">36 – 47</td><td class="mono">52% – 70%</td></tr>
+              <tr><td><strong class="t-P">Pass (P)</strong></td><td class="mono">16 – 25</td><td class="mono">24 – 35</td><td class="mono">32% – 50%</td></tr>
+              <tr><td><strong class="t-N">Near Pass (N)</strong></td><td class="mono">11 – 15</td><td class="mono">12 – 23</td><td class="mono">22% – 30%</td></tr>
+              <tr><td><strong class="t-U">Unclassified (U)</strong></td><td class="mono">0 – 10</td><td class="mono">0 – 11</td><td class="mono">0% – 20%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="ums-card-kicker">
+          <span>Overall Qualification UMS &amp; Internal Units (4 &amp; ${state.optionalUnit === 'u5' ? '5' : '6'})</span>
+          <span class="mono">Max 360 UMS</span>
+        </div>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Overall Grade</th>
+                <th>Total UMS (/360)</th>
+                <th>UCAS Tariff</th>
+                <th>Internal Unit (4 &amp; ${state.optionalUnit === 'u5' ? '5' : '6'}) UMS</th>
+              </tr>
+            </thead>
+            <tbody id="overallRefBody">
+              <tr data-min="315"><td><strong class="t-DS">Distinction* (D*)</strong></td><td class="mono">315 – 360</td><td class="mono">56 pts</td><td class="mono">— (Qualification only)</td></tr>
+              <tr data-min="252"><td><strong class="t-D">Distinction (D)</strong></td><td class="mono">252 – 314</td><td class="mono">48 pts</td><td class="mono">Distinction = 81 UMS</td></tr>
+              <tr data-min="180"><td><strong class="t-M">Merit (M)</strong></td><td class="mono">180 – 251</td><td class="mono">32 pts</td><td class="mono">Merit = 54 UMS</td></tr>
+              <tr data-min="108"><td><strong class="t-P">Pass (P)</strong></td><td class="mono">108 – 179</td><td class="mono">16 pts</td><td class="mono">Pass = 27 UMS</td></tr>
+              <tr data-min="0"><td><strong class="t-U">Unclassified (U)</strong></td><td class="mono">0 – 107</td><td class="mono">0 pts</td><td class="mono">Unclassified = 0 UMS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function initUmsAndExamsView() {
+  const targetSel = document.getElementById("targetSelect");
+  if (targetSel) {
+    targetSel.value = String(state.umsMarks.targetUms || 252);
+    targetSel.addEventListener("change", updateUmsCalculations);
+  }
+
+  document.querySelectorAll("[data-series]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-series]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.examSeriesFilter = btn.dataset.series;
+      saveState();
+      buildExamCardsAndTable();
+    });
+  });
+
+  const btnResetDates = document.getElementById("btnResetExamDates");
+  if (btnResetDates) {
+    btnResetDates.addEventListener("click", () => {
+      state.examOverrides = {};
+      saveState();
+      buildExamCardsAndTable();
+      showToast("Official Pearson 2027 exam dates restored.");
+    });
+  }
+
+  const btnSample = document.getElementById("btnUmsSample");
+  if (btnSample) {
+    btnSample.addEventListener("click", () => {
+      state.umsMarks = {
+        ...state.umsMarks,
+        u1: 34,
+        u2: 38,
+        u3: 29,
+        u4: "D",
+        [state.optionalUnit]: "M"
+      };
+      saveState();
+      renderUmsUnitCards();
+      updateUmsCalculations();
+      showToast("Sample exam marks & NEA grades loaded!");
+    });
+  }
+
+  const btnReset = document.getElementById("btnUmsReset");
+  if (btnReset) {
+    btnReset.addEventListener("click", () => {
+      state.umsMarks = {
+        u1: null, u2: null, u3: null, u4: null, u5: null, u6: null,
+        targetUms: state.umsMarks.targetUms || 252
+      };
+      saveState();
+      renderUmsUnitCards();
+      updateUmsCalculations();
+      showToast("UMS marks & NEA grades cleared.");
+    });
+  }
+
+  const simPass = document.getElementById("simPass");
+  if (simPass) {
+    simPass.addEventListener("click", () => {
+      state.umsMarks = { ...state.umsMarks, u1: 18, u2: 18, u3: 18, u4: "P", [state.optionalUnit]: "P" };
+      saveState();
+      renderUmsUnitCards();
+      updateUmsCalculations();
+    });
+  }
+
+  const simMerit = document.getElementById("simMerit");
+  if (simMerit) {
+    simMerit.addEventListener("click", () => {
+      state.umsMarks = { ...state.umsMarks, u1: 28, u2: 28, u3: 28, u4: "M", [state.optionalUnit]: "M" };
+      saveState();
+      renderUmsUnitCards();
+      updateUmsCalculations();
+    });
+  }
+
+  const simDist = document.getElementById("simDist");
+  if (simDist) {
+    simDist.addEventListener("click", () => {
+      state.umsMarks = { ...state.umsMarks, u1: 38, u2: 38, u3: 38, u4: "D", [state.optionalUnit]: "D" };
+      saveState();
+      renderUmsUnitCards();
+      updateUmsCalculations();
+    });
+  }
+
+  const simFill = document.getElementById("simFillTarget");
+  if (simFill) {
+    simFill.addEventListener("click", () => {
+      const target = Number(document.getElementById("targetSelect").value);
+      const activeUnits = getActiveUmsUnits();
+      let current = activeUnits.reduce((sum, u) => sum + getUmsUnitResult(u).ums, 0);
+      if (current >= target) {
+        showToast("Your current total already meets or exceeds your target grade!");
+        return;
+      }
+
+      ["u4", state.optionalUnit].forEach(id => {
+        if (!state.umsMarks[id] && current < target) {
+          const needed = target - current;
+          if (needed >= 81) { state.umsMarks[id] = "D"; current += 81; }
+          else if (needed >= 54) { state.umsMarks[id] = "M"; current += 54; }
+          else { state.umsMarks[id] = "P"; current += 27; }
+        }
+      });
+
+      ["u1", "u2", "u3"].forEach(id => {
+        if ((state.umsMarks[id] === null || state.umsMarks[id] === "") && current < target) {
+          for (let r = 0; r <= 50; r++) {
+            if (current + rawToExamUms(r) >= target || r === 50) {
+              state.umsMarks[id] = r;
+              current += rawToExamUms(r);
+              break;
+            }
+          }
+        }
+      });
+
+      saveState();
+      renderUmsUnitCards();
+      updateUmsCalculations();
+      showToast("Simulated remaining units to hit your target grade!");
+    });
+  }
+
+  const btnCsv = document.getElementById("btnUmsExportCsv");
+  if (btnCsv) {
+    btnCsv.addEventListener("click", exportUmsCsv);
+  }
+
+  renderUmsUnitCards();
+  updateUmsCalculations();
+}
+
+function buildExamCardsAndTable() {
+  const grid = document.getElementById("countdownGrid");
+  const tbody = document.getElementById("timetableTableBody");
+  if (!grid || !tbody) return;
+
+  const now = Date.now();
+  const exams = getEffectiveExams();
+  lastExamStatusSignature = computeExamStatusSignature(exams, now);
+  const nextUpcoming = exams.find(e => e.endMs > now);
+
+  const filtered = state.examSeriesFilter === "all"
+    ? exams
+    : exams.filter(e => e.series === state.examSeriesFilter);
+
+  grid.innerHTML = "";
+  filtered.forEach(ex => {
+    const isNext = nextUpcoming && nextUpcoming.id === ex.id;
+    const isLive = now >= ex.startMs && now <= ex.endMs;
+    const isPast = now > ex.endMs;
+
+    const unitObj = UNITS_META[ex.unitId];
+    const unitRes = getUmsUnitResult(unitObj);
+
+    let statusHtml = `<span class="status-badge status-upcoming">Upcoming</span>`;
+    if (isLive) statusHtml = `<span class="status-badge status-live">In Progress</span>`;
+    else if (isNext) statusHtml = `<span class="status-badge status-next">Next Exam</span>`;
+    else if (isPast) statusHtml = `<span class="status-badge status-done">Completed</span>`;
+
+    const seriesCls = ex.series === "jan2027" ? "series-jan" : "series-may";
+    const tzLabel = ex.tz === "+01:00" ? "BST" : "GMT";
+
+    const card = document.createElement("div");
+    card.className = `exam-card ${isNext ? "is-next" : ""} ${isPast ? "is-past" : ""}`;
+    card.dataset.examId = ex.id;
+
+    card.innerHTML = `
+      <div>
+        <div class="exam-card-top">
+          <div class="exam-badges">
+            <span class="series-badge ${seriesCls}">${ex.seriesLabel}</span>
+            <span class="badge" style="color:${unitObj.color};border-color:${unitObj.color};">${ex.unitLabel} &bull; ${ex.code}</span>
+          </div>
+          ${statusHtml}
+        </div>
+        <div class="exam-unit-title">${escapeHTML(ex.title)}</div>
+        <div class="exam-datetime-line">
+          <span>&#128197; <strong>${formatExamDisplayDate(ex.date)}</strong></span>
+          <span>&bull;</span>
+          <span class="mono">${ex.time} ${tzLabel} (${ex.session.split(" ")[0]})</span>
+          <span>&bull;</span>
+          <span>1h 00m</span>
+        </div>
+      </div>
+
+      <div class="countdown-boxes" id="cd-${ex.id}">
+        <div class="cd-cell"><span class="cd-num" data-part="days">--</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-cell"><span class="cd-num" data-part="hours">--</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-cell"><span class="cd-num" data-part="mins">--</span><span class="cd-lbl">Mins</span></div>
+        <div class="cd-cell"><span class="cd-num" data-part="secs">--</span><span class="cd-lbl">Secs</span></div>
+      </div>
+
+      <div>
+        <div class="exam-card-footer">
+          <span>Score: <strong class="${unitRes.tCls}">${unitRes.hasInput ? `${unitRes.grade} (${unitRes.ums} UMS)` : "Not entered"}</strong></span>
+          <div style="display:inline-flex;gap:0.32rem;">
+            <button type="button" class="btn btn-sm" style="padding:0.22rem 0.48rem;font-size:0.71rem;" data-jump="${ex.unitId}">Score Unit</button>
+            <button type="button" class="btn btn-sm" style="padding:0.22rem 0.48rem;font-size:0.71rem;" data-toggle-edit="${ex.id}">${ex.isCustomized ? "Edited" : "Edit Time"}</button>
+          </div>
+        </div>
+        <div class="exam-edit-drawer" id="edit-${ex.id}">
+          <div class="exam-edit-row">
+            <input type="date" value="${ex.date}" data-edit-date="${ex.id}" />
+            <input type="time" value="${ex.time}" data-edit-time="${ex.id}" />
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  tbody.innerHTML = "";
+  exams.forEach(ex => {
+    const isNext = nextUpcoming && nextUpcoming.id === ex.id;
+    const isLive = now >= ex.startMs && now <= ex.endMs;
+    const isPast = now > ex.endMs;
+    const tzLabel = ex.tz === "+01:00" ? "BST" : "GMT";
+    const tr = document.createElement("tr");
+    if (isNext) tr.classList.add("active-row");
+    tr.style.cursor = "pointer";
+    tr.title = "Click to jump to unit mark input";
+    tr.innerHTML = `
+      <td><strong>${ex.seriesLabel}</strong></td>
+      <td class="mono">${ex.unitLabel} (${ex.code})</td>
+      <td>${escapeHTML(ex.title)}</td>
+      <td>${formatExamDisplayDate(ex.date)}</td>
+      <td class="mono">${ex.session} &bull; ${ex.time} ${tzLabel}</td>
+      <td class="mono">1h 00m</td>
+      <td>${isLive ? '<strong class="t-N">In Progress</strong>' : (isPast ? '<span style="color:var(--text-muted)">Completed</span>' : (isNext ? '<strong class="t-D">Next Exam</strong>' : '<strong class="t-P">Scheduled</strong>'))}</td>
+    `;
+    tr.addEventListener("click", () => jumpToUmsUnitCard(ex.unitId));
+    tbody.appendChild(tr);
+  });
+
+  grid.querySelectorAll("[data-jump]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToUmsUnitCard(btn.dataset.jump));
+  });
+
+  grid.querySelectorAll("[data-toggle-edit]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const drawer = document.getElementById(`edit-${btn.dataset.toggleEdit}`);
+      if (drawer) drawer.classList.toggle("open");
+    });
+  });
+
+  grid.querySelectorAll("[data-edit-date]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const id = inp.dataset.editDate;
+      if (!inp.value) return;
+      state.examOverrides[id] = { ...(state.examOverrides[id] || {}), date: inp.value };
+      saveState();
+      buildExamCardsAndTable();
+      tickCountdowns();
+    });
+  });
+
+  grid.querySelectorAll("[data-edit-time]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const id = inp.dataset.editTime;
+      if (!inp.value) return;
+      state.examOverrides[id] = { ...(state.examOverrides[id] || {}), time: inp.value };
+      saveState();
+      buildExamCardsAndTable();
+      tickCountdowns();
+    });
+  });
+
+  tickCountdowns();
+}
+
+function tickCountdowns() {
+  const clockEl = document.getElementById("liveNowClock");
+  if (!clockEl) return; // Only run countdown DOM updates when on the UMS & Exams tab
+
+  const now = Date.now();
+  const exams = getEffectiveExams();
+
+  const sig = computeExamStatusSignature(exams, now);
+  if (sig !== lastExamStatusSignature) {
+    buildExamCardsAndTable();
+    return;
+  }
+
+  const nowDate = new Date(now);
+  clockEl.textContent = nowDate.toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  });
+
+  const nextEx = exams.find(e => e.endMs > now);
+  const summaryEl = document.getElementById("nextExamSummary");
+  if (summaryEl) {
+    if (nextEx) {
+      const diffDays = Math.ceil((nextEx.startMs - now) / (1000 * 60 * 60 * 24));
+      summaryEl.innerHTML = `Next up: <strong>${nextEx.unitLabel} (${nextEx.seriesLabel})</strong> in <strong>${Math.max(0, diffDays)} day${diffDays === 1 ? "" : "s"}</strong>`;
+    } else {
+      summaryEl.textContent = "All scheduled 2027 exams have concluded.";
+    }
+  }
+
+  exams.forEach(ex => {
+    const box = document.getElementById(`cd-${ex.id}`);
+    if (!box) return;
+    const diff = Math.max(0, ex.startMs - now);
+    const totalSecs = Math.floor(diff / 1000);
+    const days = Math.floor(totalSecs / 86400);
+    const hours = Math.floor((totalSecs % 86400) / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+
+    box.querySelector('[data-part="days"]').textContent = days;
+    box.querySelector('[data-part="hours"]').textContent = pad2(hours);
+    box.querySelector('[data-part="mins"]').textContent = pad2(mins);
+    box.querySelector('[data-part="secs"]').textContent = pad2(secs);
+  });
+}
+
+function jumpToUmsUnitCard(unitId) {
+  const el = document.getElementById(`ums-unit-card-${unitId}`);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.remove("highlight-pulse");
+  void el.offsetWidth;
+  el.classList.add("highlight-pulse");
+  setTimeout(() => el.classList.remove("highlight-pulse"), 1800);
+}
+
+function renderUmsUnitCards() {
+  const grid = document.getElementById("umsUnitsGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  const activeUnits = getActiveUmsUnits();
+  activeUnits.forEach(unit => {
+    const res = getUmsUnitResult(unit);
+    const ragStats = computeStats(getEligibleStatements(unit.id, "all"));
+    const card = document.createElement("div");
+    card.className = "ums-unit-card";
+    card.id = `ums-unit-card-${unit.id}`;
+
+    const tagLabel = unit.assess === "external"
+      ? `${unit.code} &bull; External Exam (${unit.examCode}) &bull; ${unit.glh} GLH`
+      : `${unit.code} &bull; Internal Coursework (NEA) &bull; ${unit.glh} GLH`;
+
+    let controlHtml = "";
+    if (unit.assess === "external") {
+      const valAttr = res.hasInput ? res.raw : "";
+      const sliderVal = res.hasInput ? res.raw : 0;
+      controlHtml = `
+        <div class="ums-input-row">
+          <div style="display:flex;align-items:center;gap:0.4rem;">
+            <input type="number" class="ums-raw-input" min="0" max="50" step="1" placeholder="—"
+                   value="${valAttr}" data-unit-num="${unit.id}" aria-label="${escapeHTML(unit.title)} raw mark" />
+            <span class="mono" style="color:var(--text-muted);font-size:0.86rem;font-weight:700;">/ 50</span>
+          </div>
+          <input type="range" class="ums-slider" min="0" max="50" step="1" value="${sliderVal}"
+                 data-unit-range="${unit.id}" aria-label="${escapeHTML(unit.title)} mark slider" />
+        </div>
+      `;
+    } else {
+      const grades = ["U", "P", "M", "D"];
+      const labels = { U: "U (0)", P: "Pass (27)", M: "Merit (54)", D: "Dist (81)" };
+      controlHtml = `
+        <div class="ums-input-row">
+          <div class="nea-buttons">
+            ${grades.map(g => `
+              <button type="button" class="nea-btn ${state.umsMarks[unit.id] === g ? "active" : ""}"
+                      data-nea-unit="${unit.id}" data-nea-val="${g}">
+                ${labels[g]}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div>
+        <div class="ums-unit-header">
+          <div>
+            <div style="font-size:0.73rem;font-weight:800;color:${unit.color};margin-bottom:0.2rem;">${tagLabel}</div>
+            <div style="font-size:0.98rem;font-weight:800;">${escapeHTML(unit.title)}</div>
+            <div style="font-size:0.77rem;color:var(--text-muted);margin-top:0.15rem;">${escapeHTML(unit.umsDesc)}</div>
+          </div>
+          <div class="unit-grade-chip ${res.cls}" id="ums-chip-${unit.id}">${res.grade}</div>
+        </div>
+      </div>
+
+      ${controlHtml}
+
+      <div class="ums-unit-footer">
+        <span>GLH Weight: <strong>${Math.round((unit.glh / 360) * 100)}%</strong> &bull; RAG Readiness: <strong>${ragStats.readiness}%</strong></span>
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <button type="button" class="btn btn-sm" style="padding:0.2rem 0.5rem;font-size:0.71rem;" onclick="setUnit('${unit.id}')">RAG Checklist &rarr;</button>
+          <span class="mono" style="font-weight:800;font-size:0.88rem;" id="ums-val-${unit.id}">${res.ums} / ${unit.maxUms} UMS</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll("[data-unit-num]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const id = inp.dataset.unitNum;
+      if (inp.value === "") {
+        state.umsMarks[id] = null;
+      } else {
+        state.umsMarks[id] = Math.max(0, Math.min(50, Number(inp.value)));
+      }
+      saveState();
+      updateUmsCalculations();
+    });
+  });
+
+  grid.querySelectorAll("[data-unit-range]").forEach(rng => {
+    rng.addEventListener("input", () => {
+      const id = rng.dataset.unitRange;
+      state.umsMarks[id] = Number(rng.value);
+      const numInp = grid.querySelector(`[data-unit-num="${id}"]`);
+      if (numInp) numInp.value = state.umsMarks[id];
+      saveState();
+      updateUmsCalculations();
+    });
+  });
+
+  grid.querySelectorAll("[data-nea-unit]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.neaUnit;
+      const val = btn.dataset.neaVal;
+      state.umsMarks[id] = state.umsMarks[id] === val ? null : val;
+      saveState();
+      renderUmsUnitCards();
+      updateUmsCalculations();
+    });
+  });
+}
+
+function updateUmsCalculations() {
+  const activeUnits = getActiveUmsUnits();
+  let totalUms = 0;
+  let enteredCount = 0;
+
+  activeUnits.forEach(unit => {
+    const res = getUmsUnitResult(unit);
+    totalUms += res.ums;
+    if (res.hasInput) enteredCount++;
+
+    const chip = document.getElementById(`ums-chip-${unit.id}`);
+    const umsEl = document.getElementById(`ums-val-${unit.id}`);
+    const rng = document.querySelector(`[data-unit-range="${unit.id}"]`);
+
+    if (chip) {
+      chip.textContent = res.grade;
+      chip.className = `unit-grade-chip ${res.cls}`;
+    }
+    if (umsEl) {
+      umsEl.textContent = `${res.ums} / ${unit.maxUms} UMS`;
+    }
+    if (rng && res.hasInput && unit.assess === "external") {
+      rng.value = res.raw;
+    }
+  });
+
+  const totalEl = document.getElementById("totalUms");
+  if (!totalEl) return;
+
+  totalEl.textContent = totalUms;
+  const pct = Math.round((totalUms / 360) * 100);
+  document.getElementById("pctComplete").textContent = `${pct}% of max`;
+  document.getElementById("umsProgressBar").style.width = `${pct}%`;
+  document.getElementById("umsSubtext").textContent =
+    `${enteredCount} of 5 units scored • ${360 - totalUms} UMS below maximum possible score.`;
+
+  const currentBand = OVERALL_THRESHOLDS.find(t => totalUms >= t.min) || OVERALL_THRESHOLDS[4];
+  const badge = document.getElementById("overallGradeBadge");
+  badge.textContent = currentBand.grade;
+  badge.className = `grade-badge-xl ${currentBand.cls}`;
+  document.getElementById("overallGradeLabel").textContent = currentBand.label;
+  document.getElementById("ucasPoints").textContent = `${currentBand.ucas} UCAS pts`;
+
+  const higherBands = OVERALL_THRESHOLDS.filter(t => t.min > totalUms).sort((a, b) => a.min - b.min);
+  const nextHint = document.getElementById("nextGradeHint");
+  if (higherBands.length > 0) {
+    const next = higherBands[0];
+    nextHint.textContent = `${next.min - totalUms} more UMS needed for ${next.label} (${next.grade})`;
+  } else {
+    nextHint.textContent = "Maximum qualification grade achieved (D*)!";
+  }
+
+  document.querySelectorAll("#overallRefBody tr").forEach(tr => {
+    const min = Number(tr.dataset.min);
+    tr.classList.toggle("active-row", min === currentBand.min);
+  });
+
+  const targetUms = Number(document.getElementById("targetSelect").value);
+  state.umsMarks.targetUms = targetUms;
+  saveState();
+
+  const gap = targetUms - totalUms;
+  const gapBadge = document.getElementById("targetGapBadge");
+  const advice = document.getElementById("targetAdvice");
+
+  if (gap <= 0) {
+    gapBadge.textContent = `+${Math.abs(gap)} UMS buffer`;
+    gapBadge.style.color = "var(--rag-g)";
+    advice.textContent = `Target achieved! You are ${Math.abs(gap)} UMS above your selected threshold.`;
+  } else {
+    gapBadge.textContent = `${gap} UMS needed`;
+    gapBadge.style.color = "var(--rag-a)";
+    const unentered = activeUnits.filter(u => !getUmsUnitResult(u).hasInput);
+    if (unentered.length > 0) {
+      const maxRemaining = unentered.reduce((acc, u) => acc + (u.assess === "external" ? 60 : 81), 0);
+      if (gap <= maxRemaining) {
+        const avgPerUnit = Math.ceil(gap / unentered.length);
+        advice.textContent = `You need ${gap} more UMS across ${unentered.length} remaining unit(s) (~${avgPerUnit} UMS avg per unit).`;
+      } else {
+        advice.textContent = `You need ${gap} UMS, which exceeds the ${maxRemaining} UMS available from unentered units—improve scored units too.`;
+      }
+    } else {
+      advice.textContent = `All 5 units are scored. You need ${gap} additional UMS from resits or coursework upgrades.`;
+    }
+  }
+
+  buildExamCardsAndTable();
+}
+
+function exportUmsCsv() {
+  const activeUnits = getActiveUmsUnits();
+  const rows = [["Unit", "Title", "Assessment Type", "Raw Mark / Grade", "UMS", "Max UMS", "RAG Readiness %"]];
+  let total = 0;
+  activeUnits.forEach(u => {
+    const res = getUmsUnitResult(u);
+    const ragSt = computeStats(getEligibleStatements(u.id, "all"));
+    total += res.ums;
+    rows.push([
+      u.code,
+      `"${u.title}"`,
+      u.assess === "external" ? "External Exam" : "Internal NEA",
+      u.assess === "external" ? (res.hasInput ? `${res.raw}/50` : "Unentered") : res.grade,
+      res.ums,
+      u.maxUms,
+      `${ragSt.readiness}%`
+    ]);
+  });
+  const band = OVERALL_THRESHOLDS.find(t => total >= t.min) || OVERALL_THRESHOLDS[4];
+  rows.push([]);
+  rows.push(["Overall Qualification", "Pearson AAQ BTEC National Applied Science (610/3965/2)", "", band.grade, total, 360, ""]);
+  rows.push([]);
+  rows.push(["2027 Exam Series", "Unit & Code", "Assessment Title", "Exam Date", "Session & Start Time", "Duration"]);
+  getEffectiveExams().forEach(ex => {
+    const tzLabel = ex.tz === "+01:00" ? "BST" : "GMT";
+    rows.push([
+      ex.seriesLabel,
+      `${ex.unitLabel} (${ex.code})`,
+      `"${ex.title}"`,
+      ex.date,
+      `${ex.session} ${ex.time} ${tzLabel}`,
+      "1h 00m"
+    ]);
+  });
+
+  const csv = rows.map(r => r.join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const safe = (state.studentName || "student").replace(/[^a-z0-9]/gi, "_").toLowerCase();
+  a.href = url;
+  a.download = `st_romeros_btec_ums_2027_exams_${safe}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("UMS & 2027 Exam Timetable CSV downloaded!");
+}
+
+/* ============================================================================
+   RENDERING: INDIVIDUAL UNIT SPECIFICATION / NEA VIEW
+   ============================================================================ */
 function renderUnitView() {
   const meta = UNITS_META[state.unit];
   const allUnit = getEligibleStatements(state.unit, "all");
   const stats = computeStats(allUnit);
+  const uRes = getUmsUnitResult(meta);
   const q = state.search.trim().toLowerCase();
 
   const filtered = allUnit.filter(st => {
@@ -1971,6 +3452,9 @@ function renderUnitView() {
           <h2>${escapeHTML(meta.title)}</h2>
         </div>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="setUnit('ums')" title="Enter raw mark or NEA grade for ${meta.code}">
+            &#127942; UMS: <strong>${uRes.hasInput ? `${uRes.grade} (${uRes.ums}/${meta.maxUms})` : `0/${meta.maxUms}`}</strong>
+          </button>
           ${state.unit === "u3" ? `<button class="btn btn-sm" onclick="openFormulaeModal()">&#128208; Formulae Sheet</button>` : ""}
           <button class="btn btn-primary btn-sm" onclick="generateFocusSprint()">&#9889; Unit Sprint</button>
           <button class="btn btn-sm" onclick="expandAllSections(true)">Expand All</button>
@@ -2010,7 +3494,14 @@ function renderUnitView() {
 
 function render() {
   const root = document.getElementById("app-root");
-  root.innerHTML = state.unit === "dashboard" ? renderDashboard() : renderUnitView();
+  if (state.unit === "dashboard") {
+    root.innerHTML = renderDashboard();
+  } else if (state.unit === "ums") {
+    root.innerHTML = renderUmsAndExamsView();
+    initUmsAndExamsView();
+  } else {
+    root.innerHTML = renderUnitView();
+  }
 }
 
 /* ============================================================================
@@ -2019,7 +3510,8 @@ function render() {
 let currentSprint = [];
 
 function generateFocusSprint() {
-  const pool = getEligibleStatements(state.unit === "dashboard" ? null : state.unit, state.assessFilter);
+  const unitScope = (state.unit === "dashboard" || state.unit === "ums") ? null : state.unit;
+  const pool = getEligibleStatements(unitScope, state.assessFilter);
   const reds = pool.filter(s => state.ratings[s.id]?.val === "R");
   const ambers = pool.filter(s => state.ratings[s.id]?.val === "A");
   const unrated = pool.filter(s => !state.ratings[s.id]);
@@ -2070,12 +3562,14 @@ function renderFormulaeTable(q) {
 function openShareModal() {
   const payload = {
     app: "St Romero's BTEC Applied Science Tracker",
+    v: 3,
     n: state.studentName,
     cl: state.studentClass,
     y: state.yearGroup,
     opt: state.optionalUnit,
     rc: state.redsConquered,
-    r: state.ratings
+    r: state.ratings,
+    ums: state.umsMarks
   };
   const code = "SRBTEC1:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
   document.getElementById("share-code-box").value = code;
@@ -2100,8 +3594,11 @@ function restoreFromShareCode() {
     state.yearGroup = data.y || state.yearGroup;
     state.optionalUnit = data.opt || state.optionalUnit;
     state.redsConquered = data.rc || 0;
+    if (data.ums && typeof data.ums === "object") {
+      state.umsMarks = { ...state.umsMarks, ...data.ums };
+    }
     saveState(); applyChrome(); render(); closeModal("share-modal");
-    showToast("Progress restored from code!");
+    showToast("Progress & UMS restored from code!");
   } catch (e) {
     alert("Invalid Progress Code. Make sure it starts with SRBTEC1:");
   }
@@ -2112,10 +3609,10 @@ function exportBackup() {
   const a = document.createElement("a");
   const safe = (state.studentName || "student").replace(/[^a-z0-9]/gi, "_").toLowerCase();
   a.href = URL.createObjectURL(blob);
-  a.download = `st_romeros_btec_science_${safe}_${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `st_romeros_btec_science_v3_${safe}_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast("JSON backup downloaded!");
+  showToast("JSON backup (RAG + UMS + 2027 Exams) downloaded!");
 }
 
 function importBackup(ev) {
@@ -2125,8 +3622,13 @@ function importBackup(ev) {
   reader.onload = () => {
     try {
       const data = JSON.parse(reader.result);
-      if (!data.ratings) throw new Error("Bad format");
-      state = { ...state, ...data };
+      if (!data.ratings && !data.umsMarks) throw new Error("Bad format");
+      state = {
+        ...state,
+        ...data,
+        umsMarks: { ...state.umsMarks, ...(data.umsMarks || {}) },
+        examOverrides: { ...(data.examOverrides || {}) }
+      };
       state.ratings = migrateLegacyKeys(state.ratings);
       state.notes = migrateLegacyKeys(state.notes);
       saveState(); applyChrome(); render();
@@ -2140,9 +3642,13 @@ function importBackup(ev) {
 }
 
 function resetProgress() {
-  if (!confirm("Reset all BTEC RAG ratings, notes, and Reds Conquered counter? Export a backup first if needed.")) return;
-  state.ratings = {}; state.notes = {}; state.redsConquered = 0;
-  saveState(); render(); showToast("Tracker progress reset.");
+  if (!confirm("Reset all BTEC RAG ratings, notes, UMS marks, and Reds Conquered counter? Export a backup first if needed.")) return;
+  state.ratings = {};
+  state.notes = {};
+  state.redsConquered = 0;
+  state.umsMarks = { u1: null, u2: null, u3: null, u4: null, u5: null, u6: null, targetUms: 252 };
+  state.examOverrides = {};
+  saveState(); render(); showToast("All tracker progress & UMS marks reset.");
 }
 
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -2161,6 +3667,7 @@ loadState();
 document.getElementById("header-logo-wrap").innerHTML = FALLBACK_LOGO_SVG;
 applyChrome();
 render();
+setInterval(tickCountdowns, 1000);
 </script>
 </body>
 </html>
